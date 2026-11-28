@@ -51,6 +51,10 @@ export class ProductViewer {
     this.dragStartP = 1.0;
     this.inertiaRaf = null;
 
+    // Gallery & View Mode State
+    this.currentMode = 'front'; // 'front' | 'back' | 'flat'
+    this.currentMediaIndex = 0;
+
     // Cache of decoded image frames per garment
     // { [slug]: { frames: Array(90), loadedCount: 0, lastAccessed: timestamp } }
     this.frameCache = {};
@@ -110,7 +114,10 @@ export class ProductViewer {
     this.tabsWrap = document.getElementById('viewer-tabs-wrap');
     this.tabFront = document.getElementById('tab-front');
     this.tabBack = document.getElementById('tab-back');
+    this.tabFlat = document.getElementById('tab-flat');
     this.tabLine = document.getElementById('viewer-tab-line');
+    this.galleryImg = document.getElementById('viewer-gallery-img');
+    this.mediaDotsContainer = document.getElementById('viewer-media-dots');
     this.footerRow = document.getElementById('viewer-footer-row');
     this.shopLink = document.getElementById('viewer-shop-link');
 
@@ -144,24 +151,28 @@ export class ProductViewer {
       this.close();
     });
 
-    // Front / Back view tabs
+    // Front / Back / Flat view tabs
     this.tabFront?.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.turnToKeyframe('front');
+      this.setMode('front');
     });
     this.tabBack?.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.turnToKeyframe('back');
+      this.setMode('back');
+    });
+    this.tabFlat?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.setMode('flat');
     });
 
-    // Chevrons
+    // Chevrons: Cycle pictures of the SAME cloth!
     this.prevBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.navigateProduct(-1);
+      this.navigateMedia(-1);
     });
     this.nextBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.navigateProduct(1);
+      this.navigateMedia(1);
     });
 
     // "View in the shop ->"
@@ -183,10 +194,10 @@ export class ProductViewer {
         this.close();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        this.navigateProduct(-1);
+        this.navigateMedia(-1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        this.navigateProduct(1);
+        this.navigateMedia(1);
       } else if (e.key === ' ' || e.key === 'Enter') {
         if (e.target === this.canvas || e.target === this.canvasWrap) {
           e.preventDefault();
@@ -218,9 +229,24 @@ export class ProductViewer {
     this.products.forEach((product, idx) => {
       const station = document.getElementById(`garment-station-${idx}`);
       station?.addEventListener('pointerenter', () => {
-        // Prefetch viewer sequence on hover intent
+        // Prefetch viewer sequence & editorial gallery on hover intent
         this.prefetchSequence(product.slug);
+        this.prefetchGallery(product.slug);
       }, { passive: true });
+    });
+  }
+
+  prefetchGallery(slug) {
+    const product = this.products.find(p => p.slug === slug);
+    if (!product || !product.gallery) return;
+    ['front', 'back', 'flat'].forEach(mode => {
+      const items = product.gallery[mode] || [];
+      items.forEach(item => {
+        if (item.type === 'image' && item.url) {
+          const img = new Image();
+          img.src = item.url;
+        }
+      });
     });
   }
 
@@ -398,34 +424,68 @@ export class ProductViewer {
 
   updateTabIndicator(p) {
     if (!this.tabLine || !this.tabFront || !this.tabBack) return;
-    const norm = (p - 1.0) / 89.0; // 0.0 at Front, 1.0 at Back
+    const parentRect = this.tabFront.parentElement?.getBoundingClientRect();
+    if (!parentRect || parentRect.width === 0) return;
 
-    // Calculate indicator position
-    const frontRect = this.tabFront.getBoundingClientRect();
-    const backRect = this.tabBack.getBoundingClientRect();
-    const parentRect = this.tabFront.parentElement.getBoundingClientRect();
+    if (this.currentMode === 'flat') {
+      const activeBtn = this.tabFlat || this.tabFront;
+      const btnRect = activeBtn.getBoundingClientRect();
+      const x = btnRect.left - parentRect.left;
+      const w = btnRect.width;
 
-    const startX = frontRect.left - parentRect.left;
-    const startW = frontRect.width;
-    const endX = backRect.left - parentRect.left;
-    const endW = backRect.width;
+      this.tabLine.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      this.tabLine.style.width = `${w.toFixed(1)}px`;
 
-    const currentX = startX + (endX - startX) * norm;
-    const currentW = startW + (endW - startW) * norm;
-
-    this.tabLine.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
-    this.tabLine.style.width = `${currentW.toFixed(1)}px`;
-
-    if (norm < 0.5) {
-      this.tabFront.classList.add('active');
-      this.tabBack.classList.remove('active');
-      this.tabFront.setAttribute('aria-selected', 'true');
-      this.tabBack.setAttribute('aria-selected', 'false');
-    } else {
       this.tabFront.classList.remove('active');
-      this.tabBack.classList.add('active');
+      this.tabBack.classList.remove('active');
+      this.tabFlat?.classList.add('active');
+
       this.tabFront.setAttribute('aria-selected', 'false');
-      this.tabBack.setAttribute('aria-selected', 'true');
+      this.tabBack.setAttribute('aria-selected', 'false');
+      this.tabFlat?.setAttribute('aria-selected', 'true');
+      return;
+    }
+
+    if (this.isCurrentMedia3D()) {
+      const norm = clamp((p - 1.0) / 89.0, 0, 1);
+      const frontRect = this.tabFront.getBoundingClientRect();
+      const backRect = this.tabBack.getBoundingClientRect();
+
+      const startX = frontRect.left - parentRect.left;
+      const startW = frontRect.width;
+      const endX = backRect.left - parentRect.left;
+      const endW = backRect.width;
+
+      const currentX = startX + (endX - startX) * norm;
+      const currentW = startW + (endW - startW) * norm;
+
+      this.tabLine.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
+      this.tabLine.style.width = `${currentW.toFixed(1)}px`;
+
+      const isBack = norm >= 0.5;
+      this.tabFront.classList.toggle('active', !isBack);
+      this.tabBack.classList.toggle('active', isBack);
+      this.tabFlat?.classList.remove('active');
+
+      this.tabFront.setAttribute('aria-selected', !isBack ? 'true' : 'false');
+      this.tabBack.setAttribute('aria-selected', isBack ? 'true' : 'false');
+      this.tabFlat?.setAttribute('aria-selected', 'false');
+    } else {
+      const activeBtn = (this.currentMode === 'back') ? this.tabBack : this.tabFront;
+      const btnRect = activeBtn.getBoundingClientRect();
+      const x = btnRect.left - parentRect.left;
+      const w = btnRect.width;
+
+      this.tabLine.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      this.tabLine.style.width = `${w.toFixed(1)}px`;
+
+      this.tabFront.classList.toggle('active', activeBtn === this.tabFront);
+      this.tabBack.classList.toggle('active', activeBtn === this.tabBack);
+      this.tabFlat?.classList.remove('active');
+
+      this.tabFront.setAttribute('aria-selected', activeBtn === this.tabFront ? 'true' : 'false');
+      this.tabBack.setAttribute('aria-selected', activeBtn === this.tabBack ? 'true' : 'false');
+      this.tabFlat?.setAttribute('aria-selected', 'false');
     }
   }
 
@@ -544,13 +604,16 @@ export class ProductViewer {
     cancelAnimationFrame(this.tweenRaf);
     cancelAnimationFrame(this.inertiaRaf);
 
-    // Reset playhead to Front
+    // Reset playhead to Front and mode to front
+    this.currentMode = 'front';
+    this.currentMediaIndex = 0;
     this.p = 1.0;
     this.targetP = 1.0;
     this.isTurning = false;
 
-    // Prefetch remaining frames for this product
+    // Prefetch remaining frames & gallery for this product
     this.prefetchSequence(product.slug);
+    this.prefetchGallery(product.slug);
 
     // Read source geometry once
     this.sourceEl = sourceEl || document.getElementById(`garment-station-${index}`);
@@ -622,6 +685,16 @@ export class ProductViewer {
     // If on Back (p > 1), ease to front during closing
     if (this.p > 1.0) {
       this.turnToKeyframe('front', 250);
+    }
+
+    if (this.galleryImg) {
+      this.galleryImg.classList.remove('visible');
+      this.galleryImg.style.opacity = '0';
+      this.galleryImg.style.visibility = 'hidden';
+    }
+    if (this.canvas) {
+      this.canvas.classList.remove('dimmed');
+      this.canvas.style.opacity = '1';
     }
 
     if (updateHistory && window.location.hash) {
@@ -716,17 +789,26 @@ export class ProductViewer {
   }
 
   // ==========================================================================
-  // Drag / Horizontal Scrub
+  // Drag / Horizontal Scrub & Swipe
   // ==========================================================================
   setupDragScrub() {
     if (!this.canvasWrap) return;
 
+    let touchStartX = 0;
+
     const onPointerDown = (e) => {
       if (this.state !== 'VIEWER') return;
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+      touchStartX = clientX;
       this.isDragging = true;
+      this.dragStartX = clientX;
+      this.dragLastX = clientX;
+
+      if (!this.isCurrentMedia3D()) {
+        return;
+      }
+
       this.isTurning = false;
-      this.dragStartX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-      this.dragLastX = this.dragStartX;
       this.dragStartP = this.p;
       this.dragVelocity = 0;
       this.canvasWrap.classList.add('dragging');
@@ -735,9 +817,14 @@ export class ProductViewer {
 
     const onPointerMove = (e) => {
       if (!this.isDragging) return;
-      const currentX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-      const deltaX = currentX - this.dragLastX;
-      this.dragLastX = currentX;
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+
+      if (!this.isCurrentMedia3D()) {
+        return;
+      }
+
+      const deltaX = clientX - this.dragLastX;
+      this.dragLastX = clientX;
 
       // Pointer travel of 60% garment width = 89 frames
       const garmentW = this.canvasWrap.offsetWidth || 400;
@@ -745,7 +832,7 @@ export class ProductViewer {
       const sensitivity = 89.0 / Math.max(100, travelSpan);
 
       // Scrub p (drag right turns towards back; drag left turns towards front)
-      const rawDeltaP = (currentX - this.dragStartX) * sensitivity;
+      const rawDeltaP = (clientX - this.dragStartX) * sensitivity;
       let rawP = this.dragStartP + rawDeltaP;
 
       // Rubber-band resistance at boundaries [1, 90]
@@ -760,10 +847,21 @@ export class ProductViewer {
       this.renderCanvas(this.p);
     };
 
-    const onPointerUp = () => {
+    const onPointerUp = (e) => {
       if (!this.isDragging) return;
       this.isDragging = false;
       this.canvasWrap.classList.remove('dragging');
+
+      if (!this.isCurrentMedia3D()) {
+        const clientX = (e.changedTouches && e.changedTouches[0]?.clientX) || e.clientX || touchStartX;
+        const deltaX = clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          // Horizontal swipe on photo: cycle pictures of the same cloth!
+          this.navigateMedia(deltaX < 0 ? 1 : -1);
+        }
+        return;
+      }
+
       this.applyDragInertia();
     };
 
@@ -796,7 +894,9 @@ export class ProductViewer {
         this.inertiaRaf = requestAnimationFrame(step);
       } else {
         // Magnetic snap to nearest keyframe (1.0 or 90.0)
-        const snapTarget = (this.p < 45.0) ? 'front' : 'back';
+        const isBack = this.p >= 45.0;
+        const snapTarget = isBack ? 'back' : 'front';
+        this.currentMode = snapTarget;
         this.turnToKeyframe(snapTarget, 380);
       }
     };
@@ -804,8 +904,174 @@ export class ProductViewer {
   }
 
   // ==========================================================================
-  // Product Navigation (Left / Right)
+  // Gallery & Media Navigation (Cycles pictures of the SAME cloth)
   // ==========================================================================
+  getCurrentMediaList() {
+    const product = this.products[this.currentIndex];
+    if (!product) return [];
+    const gallery = product.gallery || {};
+    const mode = this.currentMode || 'front';
+    const list = gallery[mode];
+    if (list && list.length > 0) return list;
+
+    if (mode === 'flat') {
+      return [{ type: 'image', url: `/assets/gallery/${product.slug}/flat-front.webp`, label: 'Flat Lay Front' }];
+    }
+    return [{ type: '3d', label: '3D Turntable' }];
+  }
+
+  isCurrentMedia3D() {
+    const list = this.getCurrentMediaList();
+    const item = list[this.currentMediaIndex];
+    return item && item.type === '3d';
+  }
+
+  setMode(mode) {
+    if (this.currentMode === mode && this.currentMediaIndex === 0) return;
+    this.currentMode = mode;
+    this.currentMediaIndex = 0;
+
+    if (mode === 'front') {
+      this.turnToKeyframe('front', 400);
+    } else if (mode === 'back') {
+      this.turnToKeyframe('back', 400);
+    }
+
+    this.renderCurrentMedia();
+    this.updateTabIndicator(this.p);
+  }
+
+  navigateMedia(direction) {
+    if (this.state !== 'VIEWER') return;
+    const list = this.getCurrentMediaList();
+    const count = list.length;
+    if (count <= 1) return;
+
+    const newIndex = (this.currentMediaIndex + direction + count) % count;
+    this.setMediaIndex(newIndex, direction);
+  }
+
+  setMediaIndex(index, direction = 1) {
+    const list = this.getCurrentMediaList();
+    if (index < 0 || index >= list.length) return;
+    this.currentMediaIndex = index;
+    this.renderCurrentMedia(direction);
+  }
+
+  renderCurrentMedia(direction = 0) {
+    const list = this.getCurrentMediaList();
+    const currentItem = list[this.currentMediaIndex] || list[0];
+    const is3D = currentItem?.type === '3d';
+
+    // Update Counter (e.g. 01 / 03)
+    if (this.counterEl) {
+      const idxStr = String(this.currentMediaIndex + 1).padStart(2, '0');
+      const totalStr = String(list.length).padStart(2, '0');
+      this.counterEl.textContent = `${idxStr} / ${totalStr}`;
+    }
+
+    // Render Media Dots
+    this.renderMediaDots(list);
+
+    if (is3D) {
+      if (this.galleryImg) {
+        this.galleryImg.classList.remove('visible');
+        this.galleryImg.style.opacity = '0';
+        this.galleryImg.style.visibility = 'hidden';
+      }
+      if (this.canvas) {
+        this.canvas.classList.remove('dimmed');
+        this.canvas.style.opacity = '1';
+      }
+      if (this.shadowEl) {
+        this.shadowEl.style.opacity = '0.85';
+      }
+
+      if (this.currentMode === 'front' && this.p > 45) {
+        this.turnToKeyframe('front', 350);
+      } else if (this.currentMode === 'back' && this.p < 45) {
+        this.turnToKeyframe('back', 350);
+      } else {
+        this.renderCanvas(this.p);
+      }
+    } else {
+      if (this.canvas) {
+        this.canvas.classList.add('dimmed');
+        this.canvas.style.opacity = '0';
+      }
+      if (this.galleryImg) {
+        const isFlat = this.currentMode === 'flat';
+        if (isFlat) {
+          this.galleryImg.classList.add('is-flat');
+        } else {
+          this.galleryImg.classList.remove('is-flat');
+        }
+
+        if (direction !== 0) {
+          this.galleryImg.style.transition = 'transform 180ms ease, opacity 180ms ease';
+          this.galleryImg.style.transform = `translate3d(${-direction * 25}px, 0, 0) scale(0.95)`;
+          this.galleryImg.style.opacity = '0';
+
+          setTimeout(() => {
+            this.galleryImg.src = currentItem.url;
+            this.galleryImg.style.transition = 'none';
+            this.galleryImg.style.transform = `translate3d(${direction * 25}px, 0, 0) scale(0.95)`;
+
+            requestAnimationFrame(() => {
+              this.galleryImg.style.transition = 'transform 260ms cubic-bezier(.22, 1, .36, 1), opacity 260ms ease';
+              this.galleryImg.classList.add('visible');
+              this.galleryImg.style.visibility = 'visible';
+              this.galleryImg.style.opacity = isFlat ? '0.98' : '1';
+              this.galleryImg.style.transform = isFlat ? 'scale(0.98)' : 'scale(1)';
+            });
+          }, 180);
+        } else {
+          this.galleryImg.src = currentItem.url;
+          this.galleryImg.classList.add('visible');
+          this.galleryImg.style.visibility = 'visible';
+          this.galleryImg.style.opacity = isFlat ? '0.98' : '1';
+          this.galleryImg.style.transform = isFlat ? 'scale(0.98)' : 'scale(1)';
+        }
+      }
+
+      if (this.shadowEl) {
+        this.shadowEl.style.opacity = (this.currentMode === 'flat') ? '0' : '0.4';
+      }
+    }
+
+    this.updateTabIndicator(this.p);
+  }
+
+  renderMediaDots(list) {
+    if (!this.mediaDotsContainer) return;
+    if (!list || list.length <= 1) {
+      this.mediaDotsContainer.innerHTML = '';
+      return;
+    }
+
+    this.mediaDotsContainer.innerHTML = list.map((item, idx) => `
+      <button 
+        type="button"
+        class="viewer-media-dot ${idx === this.currentMediaIndex ? 'active' : ''}" 
+        data-dot-index="${idx}"
+        aria-label="View photo ${idx + 1}"
+      ></button>
+    `).join('');
+
+    const dots = this.mediaDotsContainer.querySelectorAll('.viewer-media-dot');
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetIdx = parseInt(dot.getAttribute('data-dot-index'), 10);
+        if (!isNaN(targetIdx) && targetIdx !== this.currentMediaIndex) {
+          const dir = targetIdx > this.currentMediaIndex ? 1 : -1;
+          this.setMediaIndex(targetIdx, dir);
+        }
+      });
+    });
+  }
+
+  // Programmatic product navigation
   navigateProduct(direction) {
     if (this.state !== 'VIEWER') return;
     const count = this.products.length;
@@ -821,12 +1087,15 @@ export class ProductViewer {
 
     setTimeout(() => {
       this.currentIndex = newIndex;
+      this.currentMode = 'front';
+      this.currentMediaIndex = 0;
       this.p = 1.0;
       this.targetP = 1.0;
       this.isTurning = false;
 
       const product = this.products[newIndex];
       this.prefetchSequence(product.slug);
+      this.prefetchGallery(product.slug);
       this.updateProductDetails();
       this.updateTabIndicator(1.0);
       this.renderCanvas(1.0);
@@ -852,14 +1121,12 @@ export class ProductViewer {
     const product = this.products[this.currentIndex];
     if (!product) return;
 
-    if (this.counterEl) {
-      this.counterEl.textContent = `0${this.currentIndex + 1} / 0${this.products.length}`;
-    }
     if (this.titleEl) {
       this.titleEl.textContent = product.name.toUpperCase();
     }
     if (this.subtitleEl) {
       this.subtitleEl.textContent = product.subtitle;
     }
+    this.renderCurrentMedia();
   }
 }

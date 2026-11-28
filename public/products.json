@@ -317,6 +317,52 @@
           "offsetX": -7.5,
           "offsetY": 42.5
         }
+      },
+      "gallery": {
+        "front": [
+          {
+            "type": "3d",
+            "label": "3D Turntable"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/arch-longsleeve/model-front-1.webp",
+            "label": "Editorial Front"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/arch-longsleeve/model-front-2.webp",
+            "label": "Editorial Angle"
+          }
+        ],
+        "back": [
+          {
+            "type": "3d",
+            "label": "3D Turntable"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/arch-longsleeve/model-back-1.webp",
+            "label": "Editorial Back"
+          }
+        ],
+        "flat": [
+          {
+            "type": "image",
+            "url": "/assets/gallery/arch-longsleeve/flat-front.webp",
+            "label": "Flat Lay Front"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/arch-longsleeve/flat-back.webp",
+            "label": "Flat Lay Back"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/arch-longsleeve/flat-lifestyle.webp",
+            "label": "Flat Lay Lifestyle"
+          }
+        ]
       }
     },
     {
@@ -622,6 +668,42 @@
           "offsetX": 6.5,
           "offsetY": 32.0
         }
+      },
+      "gallery": {
+        "front": [
+          {
+            "type": "3d",
+            "label": "3D Turntable"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/all-we-need-tee/model-front-1.webp",
+            "label": "Editorial Front"
+          }
+        ],
+        "back": [
+          {
+            "type": "3d",
+            "label": "3D Turntable"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/all-we-need-tee/model-back-1.webp",
+            "label": "Editorial Back"
+          }
+        ],
+        "flat": [
+          {
+            "type": "image",
+            "url": "/assets/gallery/all-we-need-tee/flat-front.webp",
+            "label": "Flat Lay Front"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/all-we-need-tee/flat-back.webp",
+            "label": "Flat Lay Back"
+          }
+        ]
       }
     },
     {
@@ -927,6 +1009,42 @@
           "offsetX": 7.5,
           "offsetY": -33.5
         }
+      },
+      "gallery": {
+        "front": [
+          {
+            "type": "3d",
+            "label": "3D Turntable"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/money-rose-shirt/model-front-1.webp",
+            "label": "Editorial Front"
+          }
+        ],
+        "back": [
+          {
+            "type": "3d",
+            "label": "3D Turntable"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/money-rose-shirt/model-back-1.webp",
+            "label": "Editorial Back"
+          }
+        ],
+        "flat": [
+          {
+            "type": "image",
+            "url": "/assets/gallery/money-rose-shirt/flat-front.webp",
+            "label": "Flat Lay Front"
+          },
+          {
+            "type": "image",
+            "url": "/assets/gallery/money-rose-shirt/flat-back.webp",
+            "label": "Flat Lay Back"
+          }
+        ]
       }
     }
   ]

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/webp" href="/assets/wordmark.webp">
-  <script type="module" crossorigin src="/assets/index-0fnMBpIR.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DAyb-S5L.css">
+  <script type="module" crossorigin src="/assets/index-hsYvxM0V.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DRZ8Wb0e.css">
 </head>
 <body>
   <!-- App Container -->
@@ -233,6 +233,8 @@
             <canvas id="viewer-canvas" width="720" height="800" aria-label="Interactive garment view"></canvas>
             <!-- Cross-dissolve overlay for morph -->
             <div id="viewer-morph-still" class="viewer-morph-still" aria-hidden="true"></div>
+            <!-- Editorial / Flat Photo Display -->
+            <img id="viewer-gallery-img" class="viewer-gallery-img" alt="Garment view" aria-hidden="true" />
           </div>
 
           <!-- Dynamic Soft Floor Shadow -->
@@ -242,13 +244,14 @@
           <div class="viewer-meta-stack" id="viewer-meta-stack">
             <div class="viewer-counter-row">
               <span id="viewer-counter" class="viewer-counter">01 / 03</span>
+              <div id="viewer-media-dots" class="viewer-media-dots" aria-label="Photo indicator"></div>
             </div>
             <div class="viewer-title-group" id="viewer-title-group">
               <h1 id="viewer-title" class="viewer-title">STACK IN SILENCE ARCH LONGSLEEVE</h1>
               <p id="viewer-subtitle" class="viewer-subtitle">Heavyweight Vintage Script Longsleeve</p>
             </div>
 
-            <!-- Front / Back Toggle Tabs -->
+            <!-- Front / Back / Flat Toggle Tabs -->
             <div class="viewer-tabs-wrap" id="viewer-tabs-wrap">
               <div class="viewer-tabs-pill" role="tablist" aria-label="Garment views">
                 <button id="tab-front" class="viewer-tab-btn active" role="tab" aria-selected="true">
@@ -256,6 +259,9 @@
                 </button>
                 <button id="tab-back" class="viewer-tab-btn" role="tab" aria-selected="false">
                   Back
+                </button>
+                <button id="tab-flat" class="viewer-tab-btn" role="tab" aria-selected="false">
+                  Flat
                 </button>
                 <div class="viewer-tab-line" id="viewer-tab-line" aria-hidden="true"></div>
               </div>

@@ -70,13 +70,7 @@ def generate_product_html(prod, all_products):
           </button>
         """)
 
-    # Detail close-up crops
-    for c in gallery.get('details', []):
-        thumbs_html.append(f"""
-          <button class="pdp-thumb-btn" data-full-url="{c['url']}" data-srcset="{c.get('srcSet', '')}" data-view="{c.get('hotspot', 'front')}" data-alt="{c['caption']}" aria-label="View {c['caption']}" aria-selected="false">
-            <img class="pdp-thumb-img" src="{c['url']}" alt="{c['caption']}" loading="lazy" />
-          </button>
-        """)
+    # Detail close-up crops removed per user request (only full product views in thumbnail rail)
 
     # Build Design Story Rows
     story_html = []

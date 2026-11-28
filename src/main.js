@@ -90,11 +90,6 @@ function initMenuDrawer(viewer) {
     sgModal?.classList.add('open');
     sgModal?.setAttribute('aria-hidden', 'false');
   });
-
-  document.getElementById('menu-link-demo')?.addEventListener('click', () => {
-    closeMenu();
-    alert('Stack In Silence Storefront Specification: Vanilla JS ES Modules, HTML5 Canvas, WebP frame sequences, fluid CSS tokens, zero framework lock-in.');
-  });
 }
 
 // Start when DOM is loaded

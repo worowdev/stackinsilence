@@ -19,7 +19,7 @@
       "name": "Stack In Silence Arch Longsleeve",
       "subtitle": "Vintage Script Longsleeve",
       "price": "$110.00",
-      "priceNumber": 110.0,
+      "priceNumber": 52.0,
       "hookXPct": 21.86,
       "hookYPct": 33.11,
       "keyframes": {
@@ -364,14 +364,63 @@
           }
         ]
       },
-      "handle": "stack-in-silence-arch-longsleeve"
+      "handle": "stack-in-silence-arch-longsleeve",
+      "sizeChart": {
+        "placeholder": true,
+        "unit": "inches",
+        "columns": [
+          "Size",
+          "Chest",
+          "Length",
+          "Shoulder",
+          "Sleeve"
+        ],
+        "rows": [
+          [
+            "S",
+            "43.5",
+            "28.5",
+            "20.5",
+            "24.0"
+          ],
+          [
+            "M",
+            "46.0",
+            "29.5",
+            "21.5",
+            "24.5"
+          ],
+          [
+            "L",
+            "48.5",
+            "30.5",
+            "22.5",
+            "25.0"
+          ],
+          [
+            "XL",
+            "51.0",
+            "31.5",
+            "23.5",
+            "25.5"
+          ],
+          [
+            "2XL",
+            "53.5",
+            "32.5",
+            "24.5",
+            "26.0"
+          ]
+        ]
+      },
+      "priceFormatted": "$52.00"
     },
     {
       "slug": "all-we-need-tee",
       "name": "All We Need Vintage Boxy Tee",
       "subtitle": "Distressed Graphic Oversized Tee",
       "price": "$85.00",
-      "priceNumber": 85.0,
+      "priceNumber": 48.0,
       "hookXPct": 50.18,
       "hookYPct": 33.11,
       "keyframes": {
@@ -706,14 +755,63 @@
           }
         ]
       },
-      "handle": "all-we-need-vintage-oversized-tee"
+      "handle": "all-we-need-vintage-oversized-tee",
+      "sizeChart": {
+        "placeholder": true,
+        "unit": "inches",
+        "columns": [
+          "Size",
+          "Chest",
+          "Length",
+          "Shoulder",
+          "Sleeve"
+        ],
+        "rows": [
+          [
+            "S",
+            "44.0",
+            "28.5",
+            "21.5",
+            "8.5"
+          ],
+          [
+            "M",
+            "46.5",
+            "29.5",
+            "22.5",
+            "9.0"
+          ],
+          [
+            "L",
+            "49.0",
+            "30.5",
+            "23.5",
+            "9.5"
+          ],
+          [
+            "XL",
+            "51.5",
+            "31.5",
+            "24.5",
+            "10.0"
+          ],
+          [
+            "2XL",
+            "54.0",
+            "32.5",
+            "25.5",
+            "10.5"
+          ]
+        ]
+      },
+      "priceFormatted": "$48.00"
     },
     {
       "slug": "money-rose-shirt",
       "name": "Money Rose Resort Shirt",
       "subtitle": "Camp Collar Button-Up Shirt",
       "price": "$125.00",
-      "priceNumber": 125.0,
+      "priceNumber": 64.0,
       "hookXPct": 78.88,
       "hookYPct": 33.11,
       "keyframes": {
@@ -1048,7 +1146,56 @@
           }
         ]
       },
-      "handle": "money-rose-resort-shirt"
+      "handle": "money-rose-resort-shirt",
+      "sizeChart": {
+        "placeholder": true,
+        "unit": "inches",
+        "columns": [
+          "Size",
+          "Chest",
+          "Length",
+          "Shoulder",
+          "Sleeve"
+        ],
+        "rows": [
+          [
+            "S",
+            "43.0",
+            "28.0",
+            "19.5",
+            "9.0"
+          ],
+          [
+            "M",
+            "45.5",
+            "29.0",
+            "20.5",
+            "9.5"
+          ],
+          [
+            "L",
+            "48.0",
+            "30.0",
+            "21.5",
+            "10.0"
+          ],
+          [
+            "XL",
+            "50.5",
+            "31.0",
+            "22.5",
+            "10.5"
+          ],
+          [
+            "2XL",
+            "53.0",
+            "32.0",
+            "23.5",
+            "11.0"
+          ]
+        ]
+      },
+      "priceFormatted": "$64.00"
     }
   ]
 }

@@ -259,6 +259,39 @@
                 <div class="viewer-tab-line" id="viewer-tab-line" aria-hidden="true"></div>
               </div>
             </div>
+
+            <!-- Commerce Box (Size selector, Quantity, Buy / Add to Bag, Size Chart) -->
+            <div class="viewer-commerce-box" id="viewer-commerce-box">
+              <div class="viewer-commerce-top">
+                <div class="viewer-size-selector">
+                  <span class="viewer-label">Size:</span>
+                  <div class="viewer-size-chips" id="viewer-size-chips" role="radiogroup" aria-label="Select size">
+                    <button class="viewer-size-chip" data-size="S" role="radio" aria-checked="false">S</button>
+                    <button class="viewer-size-chip" data-size="M" role="radio" aria-checked="false">M</button>
+                    <button class="viewer-size-chip active" data-size="L" role="radio" aria-checked="true">L</button>
+                    <button class="viewer-size-chip" data-size="XL" role="radio" aria-checked="false">XL</button>
+                    <button class="viewer-size-chip" data-size="2XL" role="radio" aria-checked="false">2XL</button>
+                  </div>
+                </div>
+                <button id="viewer-btn-size-chart" class="viewer-size-chart-btn" aria-label="Open size chart">Size Chart ↗</button>
+              </div>
+
+              <div class="viewer-commerce-bottom">
+                <div class="viewer-qty-stepper">
+                  <button id="viewer-qty-minus" class="viewer-qty-btn" aria-label="Decrease quantity">−</button>
+                  <span id="viewer-qty-val" class="viewer-qty-val">1</span>
+                  <button id="viewer-qty-plus" class="viewer-qty-btn" aria-label="Increase quantity">+</button>
+                </div>
+                <button id="viewer-add-to-cart" class="viewer-btn-atc" aria-label="Add to bag">
+                  <span id="viewer-atc-text">Add to Bag</span>
+                  <span class="viewer-atc-sep">•</span>
+                  <span id="viewer-atc-price">$85.00</span>
+                </button>
+                <button id="viewer-buy-now" class="viewer-btn-buynow" aria-label="Buy now">
+                  Buy Now
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -387,6 +420,23 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size Chart Pop Up Modal for Viewer -->
+    <div id="viewer-size-chart-modal" class="viewer-popup-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewer-sc-title">
+      <div class="viewer-popup-backdrop" id="viewer-sc-backdrop"></div>
+      <div class="viewer-popup-panel">
+        <div class="viewer-popup-header">
+          <div>
+            <h3 id="viewer-sc-title" class="viewer-popup-title">Size Chart</h3>
+            <p id="viewer-sc-subtitle" class="viewer-popup-subtitle">Measurements in inches</p>
+          </div>
+          <button id="viewer-sc-close" class="viewer-popup-close" aria-label="Close size chart">✕</button>
+        </div>
+        <div class="viewer-popup-body" id="viewer-sc-body">
+          <!-- Dynamically populated table -->
         </div>
       </div>
     </div>

@@ -121,6 +121,25 @@ export class ProductViewer {
     this.footerRow = document.getElementById('viewer-footer-row');
     this.shopLink = document.getElementById('viewer-shop-link');
 
+    // Commerce Buy Box elements
+    this.selectedSize = 'L';
+    this.selectedQty = 1;
+    this.sizeChips = document.querySelectorAll('.viewer-size-chip');
+    this.qtyMinus = document.getElementById('viewer-qty-minus');
+    this.qtyPlus = document.getElementById('viewer-qty-plus');
+    this.qtyVal = document.getElementById('viewer-qty-val');
+    this.btnAtc = document.getElementById('viewer-add-to-cart');
+    this.atcText = document.getElementById('viewer-atc-text');
+    this.atcPrice = document.getElementById('viewer-atc-price');
+    this.btnBuyNow = document.getElementById('viewer-buy-now');
+    this.btnSizeChart = document.getElementById('viewer-btn-size-chart');
+    this.scModal = document.getElementById('viewer-size-chart-modal');
+    this.scClose = document.getElementById('viewer-sc-close');
+    this.scBackdrop = document.getElementById('viewer-sc-backdrop');
+    this.scTitle = document.getElementById('viewer-sc-title');
+    this.scSubtitle = document.getElementById('viewer-sc-subtitle');
+    this.scBody = document.getElementById('viewer-sc-body');
+
     // Main page headers and marquee to fade out
     this.siteHeader = document.querySelector('.site-header');
     this.marqueeStrip = document.querySelector('.marquee-strip');
@@ -190,11 +209,71 @@ export class ProductViewer {
     // Drag scrubbing on garment
     this.setupDragScrub();
 
+    // Size chip selection
+    this.sizeChips.forEach((chip) => {
+      chip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.sizeChips.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-checked', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-checked', 'true');
+        this.selectedSize = chip.dataset.size || 'L';
+      });
+    });
+
+    // Quantity stepper
+    this.qtyMinus?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (this.selectedQty > 1) {
+        this.selectedQty--;
+        if (this.qtyVal) this.qtyVal.textContent = this.selectedQty;
+      }
+    });
+    this.qtyPlus?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (this.selectedQty < 10) {
+        this.selectedQty++;
+        if (this.qtyVal) this.qtyVal.textContent = this.selectedQty;
+      }
+    });
+
+    // Add to bag
+    this.btnAtc?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.handleAddToCart();
+    });
+
+    // Buy now
+    this.btnBuyNow?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.handleAddToCart(true);
+    });
+
+    // Size chart popup open / close
+    this.btnSizeChart?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.openSizeChart();
+    });
+    this.scClose?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.closeSizeChart();
+    });
+    this.scBackdrop?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.closeSizeChart();
+    });
+
     // Keyboard navigation
     window.addEventListener('keydown', (e) => {
       if (this.state === 'HOME') return;
       if (e.key === 'Escape') {
         e.preventDefault();
+        if (this.scModal?.classList.contains('open')) {
+          this.closeSizeChart();
+          return;
+        }
         this.close();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
@@ -1138,8 +1217,106 @@ export class ProductViewer {
       this.shopLink.href = `/products/${handle}/`;
       this.shopLink.setAttribute('aria-label', `View details for ${product.name}`);
     }
+
+    // Update Commerce elements
+    if (this.atcPrice) {
+      this.atcPrice.textContent = product.priceFormatted || product.price || '$85.00';
+    }
+    this.selectedQty = 1;
+    if (this.qtyVal) this.qtyVal.textContent = '1';
+    this.selectedSize = 'L';
+    this.sizeChips?.forEach(chip => {
+      const isL = (chip.dataset.size === 'L');
+      chip.classList.toggle('active', isL);
+      chip.setAttribute('aria-checked', isL ? 'true' : 'false');
+    });
+
     this.injectSpeculationRules(product.handle || product.slug);
     this.renderCurrentMedia();
+  }
+
+  handleAddToCart(instantCheckout = false) {
+    const product = this.products[this.currentIndex];
+    if (!product || !this.cartManager) return;
+
+    const size = this.selectedSize || 'L';
+    const quantity = this.selectedQty || 1;
+    const priceFormatted = product.priceFormatted || product.price || '$85.00';
+    const priceNumber = product.priceNumber || (typeof product.price === 'string' ? parseFloat(product.price.replace(/[^0-9.]/g, '')) : 85.0);
+    const stillUrl = product.stillUrl || (product.gallery && product.gallery.front && product.gallery.front[0] && product.gallery.front[0].url) || '';
+
+    this.cartManager.addItem({
+      handle: product.handle || product.slug,
+      slug: product.slug,
+      name: product.name,
+      priceNumber: priceNumber,
+      priceFormatted: priceFormatted,
+      size: size,
+      quantity: quantity,
+      stillUrl: stillUrl
+    });
+
+    if (this.btnAtc) {
+      this.btnAtc.classList.add('added');
+      if (this.atcText) this.atcText.textContent = 'Added ✓';
+      setTimeout(() => {
+        this.btnAtc.classList.remove('added');
+        if (this.atcText) this.atcText.textContent = 'Add to Bag';
+      }, 1500);
+    }
+
+    if (this.cartManager.openDrawer) {
+      this.cartManager.openDrawer();
+    }
+  }
+
+  openSizeChart() {
+    const product = this.products[this.currentIndex];
+    if (!product || !this.scModal) return;
+
+    if (this.scTitle) {
+      const unit = product.sizeChart?.unit || 'inches';
+      this.scTitle.textContent = `Size Guide (${unit.toUpperCase()})`;
+    }
+    if (this.scSubtitle) {
+      this.scSubtitle.textContent = product.name;
+    }
+
+    if (this.scBody) {
+      const sc = product.sizeChart || {
+        unit: 'inches',
+        columns: ['Size', 'Chest', 'Length', 'Shoulder', 'Sleeve'],
+        rows: [
+          ['S', '44.0', '28.5', '21.5', '8.5'],
+          ['M', '46.5', '29.5', '22.5', '9.0'],
+          ['L', '49.0', '30.5', '23.5', '9.5'],
+          ['XL', '51.5', '31.5', '24.5', '10.0'],
+          ['2XL', '54.0', '32.5', '25.5', '10.5']
+        ]
+      };
+
+      const thead = `<thead><tr>${sc.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${sc.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+      this.scBody.innerHTML = `
+        <table class="viewer-table">
+          ${thead}
+          ${tbody}
+        </table>
+        <p style="margin-top: 16px; font-size: 11px; opacity: 0.7; line-height: 1.5; text-align: left;">
+          All measurements are taken flat in ${sc.unit || 'inches'}. All garments feature our signature luxury oversized cut. Take your normal size for an editorial relaxed drape, or size down for a classic fit.
+        </p>
+      `;
+    }
+
+    this.scModal.classList.add('open');
+    this.scModal.setAttribute('aria-hidden', 'false');
+  }
+
+  closeSizeChart() {
+    if (!this.scModal) return;
+    this.scModal.classList.remove('open');
+    this.scModal.setAttribute('aria-hidden', 'true');
   }
 
   injectSpeculationRules(handle) {

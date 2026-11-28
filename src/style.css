@@ -591,7 +591,7 @@ html, body {
 }
 
 .viewer-wordmark-img {
-  height: 44px;
+  height: 66px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 2px 8px rgba(67, 44, 31, 0.06));
@@ -599,7 +599,7 @@ html, body {
 
 @media (max-width: 768px) {
   .viewer-wordmark-img {
-    height: 32px;
+    height: 48px;
   }
 }
 
@@ -674,7 +674,7 @@ html, body {
 .viewer-canvas-wrap {
   position: relative;
   width: auto;
-  height: min(54svh, 540px);
+  height: min(44svh, 430px);
   aspect-ratio: 720 / 800;
   max-width: 90vw;
   display: flex;
@@ -897,6 +897,360 @@ html, body {
   border-radius: 1px;
   pointer-events: none;
   will-change: transform, width;
+}
+
+/* ==========================================================================
+   Viewer Commerce Box (Size selector, Quantity, Buy & Bag CTAs, Size Chart)
+   ========================================================================== */
+.viewer-commerce-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  width: 100%;
+  max-width: 480px;
+  pointer-events: auto;
+}
+
+.viewer-commerce-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.viewer-size-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewer-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-espresso);
+  opacity: 0.65;
+}
+
+.viewer-size-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.viewer-size-chip {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(67, 44, 31, 0.18);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-espresso);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-size-chip:hover {
+  border-color: var(--c-espresso);
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.viewer-size-chip.active {
+  background: var(--c-espresso);
+  color: #faf6f0;
+  border-color: var(--c-espresso);
+  box-shadow: 0 2px 8px rgba(67, 44, 31, 0.15);
+}
+
+.viewer-size-chart-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-espresso);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.viewer-size-chart-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.viewer-commerce-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.viewer-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(67, 44, 31, 0.2);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  height: 42px;
+  padding: 0 4px;
+}
+
+.viewer-qty-btn {
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--c-espresso);
+  transition: all 0.15s ease;
+  border-radius: 50%;
+}
+
+.viewer-qty-btn:hover {
+  background: rgba(67, 44, 31, 0.08);
+}
+
+.viewer-qty-val {
+  min-width: 26px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-espresso);
+}
+
+.viewer-btn-atc {
+  flex: 1;
+  height: 42px;
+  border: 1px solid var(--c-espresso);
+  border-radius: 9999px;
+  background: var(--c-espresso);
+  color: #faf6f0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  transition: all 0.25s var(--ease-soft);
+  box-shadow: 0 4px 14px rgba(67, 44, 31, 0.15);
+}
+
+.viewer-btn-atc:hover {
+  background: #2a1a12;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(67, 44, 31, 0.22);
+}
+
+.viewer-btn-atc.added {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+}
+
+.viewer-atc-sep {
+  opacity: 0.45;
+}
+
+.viewer-btn-buynow {
+  height: 42px;
+  border: 1px solid rgba(67, 44, 31, 0.25);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--c-espresso);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  transition: all 0.25s var(--ease-soft);
+  white-space: nowrap;
+}
+
+.viewer-btn-buynow:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--c-espresso);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Size Chart Popup Modal for Viewer
+   ========================================================================== */
+.viewer-popup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.viewer-popup-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.viewer-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 18, 14, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.viewer-popup-panel {
+  position: relative;
+  background: #f7f4ed;
+  border: 1px solid rgba(67, 44, 31, 0.15);
+  border-radius: 16px;
+  padding: 28px 32px;
+  width: min(92vw, 540px);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 48px rgba(35, 20, 15, 0.25);
+  transform: scale(0.96) translateY(8px);
+  transition: transform 0.25s var(--ease-soft);
+  z-index: 2;
+}
+
+.viewer-popup-modal.open .viewer-popup-panel {
+  transform: scale(1) translateY(0);
+}
+
+.viewer-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(67, 44, 31, 0.12);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.viewer-popup-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-espresso);
+}
+
+.viewer-popup-subtitle {
+  font-size: 12px;
+  color: var(--c-espresso);
+  opacity: 0.65;
+  margin-top: 4px;
+}
+
+.viewer-popup-close {
+  background: none;
+  border: 1px solid rgba(67, 44, 31, 0.2);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--c-espresso);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.viewer-popup-close:hover {
+  background: rgba(67, 44, 31, 0.08);
+  border-color: var(--c-espresso);
+}
+
+.viewer-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 12px;
+}
+
+.viewer-table th {
+  padding: 10px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-espresso);
+  border-bottom: 1px solid rgba(67, 44, 31, 0.15);
+  background: rgba(67, 44, 31, 0.03);
+}
+
+.viewer-table td {
+  padding: 10px 8px;
+  font-family: var(--font-mono);
+  color: var(--c-espresso);
+  border-bottom: 1px solid rgba(67, 44, 31, 0.08);
+}
+
+.viewer-table tr:hover td {
+  background: rgba(67, 44, 31, 0.04);
+}
+
+@media (max-width: 600px) {
+  .viewer-commerce-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .viewer-commerce-bottom {
+    flex-wrap: wrap;
+  }
+  .viewer-btn-atc {
+    order: 2;
+    width: 100%;
+  }
+  .viewer-btn-buynow {
+    order: 3;
+    width: 100%;
+  }
 }
 
 /* Navigation Arrows (Left / Right) */

@@ -193,9 +193,6 @@ def generate_product_html(prod, all_products):
     </div>
     
     <div class="pdp-header-right">
-      <a href="/" class="nav-btn nav-btn-text">
-        <span class="nav-btn-text">Shop ↗</span>
-      </a>
       <button id="btn-cart" class="nav-btn nav-btn-cart" aria-label="Open shopping bag" aria-expanded="false" aria-controls="cart-drawer">
         <span class="cart-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

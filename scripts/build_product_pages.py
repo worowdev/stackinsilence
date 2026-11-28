@@ -297,21 +297,6 @@ def generate_product_html(prod, all_products):
     </aside>
   </main>
 
-  <!-- Poem Block -->
-  <section class="pdp-poem-section" aria-label="Design poem">
-    <div class="pdp-poem-container">
-      <blockquote class="pdp-poem-quote">
-        {''.join([f'<span class="pdp-poem-line">{line}</span>' for line in poem_lines])}
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- Design Story -->
-  <section class="pdp-story-section" aria-label="Design breakdown">
-    <div class="pdp-story-heading">Design Breakdown & Details</div>
-    {''.join(story_html)}
-  </section>
-
   <!-- Description & Bullets -->
   <section class="pdp-narrative-section" aria-label="Product description">
     <p class="pdp-narrative-desc">{desc}</p>
@@ -377,32 +362,6 @@ def generate_product_html(prod, all_products):
           <p style="margin-top: 8px;"><strong>Returns:</strong> {shipping['returns']}</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Reused Brand Strip Marquee -->
-  <div class="stage-marquee-bottom" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="marquee-item">STACK IN SILENCE</span>
-      <span class="marquee-sep">✦</span>
-      <span class="marquee-item">ALL WE NEED IS MONEY</span>
-      <span class="marquee-sep">✦</span>
-      <span class="marquee-item">STACK IN SILENCE</span>
-      <span class="marquee-sep">✦</span>
-      <span class="marquee-item">ALL WE NEED IS MONEY</span>
-      <span class="marquee-sep">✦</span>
-      <span class="marquee-item">STACK IN SILENCE</span>
-      <span class="marquee-sep">✦</span>
-      <span class="marquee-item">ALL WE NEED IS MONEY</span>
-      <span class="marquee-sep">✦</span>
-    </div>
-  </div>
-
-  <!-- Complete The Set -->
-  <section class="pdp-set-section" aria-label="Complete the set">
-    <div class="pdp-set-title">Complete The Set</div>
-    <div class="pdp-set-grid">
-      {''.join(set_cards_html)}
     </div>
   </section>
 

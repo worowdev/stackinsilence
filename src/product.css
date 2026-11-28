@@ -752,18 +752,27 @@
 .pdp-accordion-collapse {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 300ms var(--ease-luxury);
+  transition: grid-template-rows 300ms var(--ease-luxury), visibility 300ms;
+  overflow: hidden;
+  visibility: hidden;
 }
 
 .pdp-accordion-item.open .pdp-accordion-collapse {
   grid-template-rows: 1fr;
+  visibility: visible;
 }
 
 .pdp-accordion-content {
+  min-height: 0;
   overflow: hidden;
-  padding-bottom: 24px;
+  padding: 0 0 24px 0;
   font-size: 13px;
   line-height: 1.7;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.pdp-accordion-item.open .pdp-accordion-content {
   opacity: 0.88;
 }
 

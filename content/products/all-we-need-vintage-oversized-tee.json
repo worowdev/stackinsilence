@@ -185,52 +185,70 @@
   },
   "galleryImages": {
     "front": {
+      "url": "/assets/products/all-we-need-vintage-oversized-tee/front.webp",
+      "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/front-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/front-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/front-1600.webp 1600w",
       "width": 1024,
       "height": 1024,
-      "lqip": "data:image/webp;base64,UklGRjoBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSKwAAAABBii2tS2rvp/kro0ZMAFoltwhEZmZRSrNIVEdotv1237/3z/R3zciJgDfvjEcC2GMjHrcxe7x+7D/PnaKbpCr9SdoUssF4Br/ApAanJZnKIAHHq36H4xqGs6+oJOcatlvPZRVsfYE3T1SJD8EHiE8Ch/EEE1tgZ8dIcc5L7RNDCM3YZ9aQla0F24RhpnFvelrTXA8QcTxBMnfvC8yDA3BqIWz2IDIWaNBA3vfVlA4IGgAAABQBACdASoYABgAPu1qq0+ppiOiMBgIATAdiWMNsAVbqHRrDsDzJ1NEzpgAAP7vsoOXvEnVkH6Ii1eQ3G6VJq6CyqIYpe8s9SzFN9Ljx26Atg4X0BLKow//hGHxWqA0K69/VE19goVAAA==",
-      "url": "/assets/products/all-we-need-vintage-oversized-tee/front.webp",
-      "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/front-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/front-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/front-1600.webp 1600w"
+      "label": "Flat Lay Front"
     },
     "back": {
+      "url": "/assets/products/all-we-need-vintage-oversized-tee/back.webp",
+      "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/back-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/back-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/back-1600.webp 1600w",
       "width": 1024,
       "height": 1024,
-      "lqip": "data:image/webp;base64,UklGRjABAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSKUAAAABcKpt25p8W8Ld2s5gR7CIu6SlRc6Mn0yE5pHoi7h7++ffEj0iJgD+voNPclySd9gJNcjmJcuvDWmEUUHyVSy/JIhgpJ+C/EmMVaSvoPthK/GL+4oWga5isxcwq77tvKomno5iu+MxpO8KpRhKlXsGAJxthU62mO2EKm0ngHBS5OIMMy/JykkAqEzPzVhrNLQckVjzPK0AsAnBw7i9SDfjERIs/G8AVlA4IGQAAADQAwCdASoYABgAPu1qrFEppaQiqAqpMB2JZQtwASboIGrmlZmrxwAA/u7xH4SzcUJfJtSIg1mwJVGWNoCY3SqLjo7C5PCCLHoB2js5j13Mn28QnMSIJFuOmNXR22o+xHwWzAAA",
-      "url": "/assets/products/all-we-need-vintage-oversized-tee/back.webp",
-      "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/back-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/back-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/back-1600.webp 1600w"
+      "label": "Flat Lay Back"
     },
+    "views": [
+      {
+        "id": "flat-front",
+        "label": "Flat Lay Front",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/front.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/front-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/front-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/front-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "flat-back",
+        "label": "Flat Lay Back",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/back.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/back-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/back-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/back-1600.webp 1600w",
+        "type": "back"
+      },
+      {
+        "id": "model-front",
+        "label": "Model Front",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/model-front.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/model-front-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/model-front-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/model-front-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "model-back",
+        "label": "Model Back",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/model-back.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/model-back-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/model-back-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/model-back-1600.webp 1600w",
+        "type": "back"
+      }
+    ],
     "details": [
       {
-        "width": 900,
-        "height": 535,
-        "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYAA4APu1kqU2ppaQiMAgBMB2JZQCw7DKK07DgAAD+79mAwKYaFvsctF7FTjp7JDyOAA==",
-        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark.webp",
-        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-1600.webp 1600w",
         "id": "chest-wordmark",
-        "caption": "The arched crown wordmark",
-        "hotspot": "chest-wordmark",
-        "isGeneratedCrop": true
+        "caption": "Chest Wordmark",
+        "hotspot": "front",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-1600.webp 1600w"
       },
       {
-        "width": 900,
-        "height": 891,
-        "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSB0AAAABHyAQSPyxZhogjYgIC0TaNuXz7+vKjiP6n8EcAQBWUDggbAAAANAEAJ0BKhgAGAA+7WyuUKmmJCKoCqkwHYlnAMNwETPWBcNd5ZztveoVaQmSUsAAAP7vtapVRbQdzOCAW8JiIxvirOpvdEakqXNLXnUd0x1pcWrXLjv1noW4feR4HInyBKBWX6gBApzu9OAAAA==",
-        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/back-lettering.webp",
-        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-1600.webp 1600w",
         "id": "back-lettering",
-        "caption": "Spray-paint block lettering",
-        "hotspot": "back-lettering",
-        "isGeneratedCrop": true
+        "caption": "Back Lettering",
+        "hotspot": "back",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/back-lettering.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-1600.webp 1600w"
       },
       {
-        "width": 877,
-        "height": 900,
-        "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBQCdASoYABkAPu1sq1EppiOiqAqpMB2JZwDCgmwAV4TDzVhG07L/ob6PXyEZE7gAAP7ofJHS8O68w1kmkJkYDTxqpGgOts4fiamla4lh4v2EwwBzrmDm4hS9f4Px9zNRsbUhO/8IrX60OIdFGigNYt2X6ZxYCxtuhAHb0qeJKieJhHV7sbVTIW+QNWiESaYai1L22HPSX4oAAAA=",
-        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/cash-roll.webp",
-        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-1600.webp 1600w",
         "id": "cash-roll",
-        "caption": "Grayscale cash roll",
-        "hotspot": "cash-roll",
-        "isGeneratedCrop": true
+        "caption": "Cash Roll",
+        "hotspot": "back",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/cash-roll.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-1600.webp 1600w"
       }
     ]
   }

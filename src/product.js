@@ -40,13 +40,20 @@ class ProductPageController {
     // Build image list from DOM thumbnails
     this.galleryImages = Array.from(thumbBtns).map(btn => ({
       url: btn.dataset.fullUrl || btn.querySelector('img').src,
-      alt: btn.dataset.alt || ''
+      srcSet: btn.dataset.srcset || '',
+      alt: btn.dataset.alt || '',
+      view: btn.dataset.view || 'front'
     }));
 
     const updateSlider = (activeTab) => {
       if (!slider || !activeTab) return;
       slider.style.left = `${activeTab.offsetLeft}px`;
       slider.style.width = `${activeTab.offsetWidth}px`;
+    };
+
+    const findIndexForView = (v) => {
+      const idx = this.galleryImages.findIndex(img => img.view === v);
+      return idx !== -1 ? idx : 0;
     };
 
     // Activate initial tab based on sessionStorage
@@ -56,12 +63,7 @@ class ProductPageController {
       initialTab.classList.add('active');
       setTimeout(() => updateSlider(initialTab), 50);
       
-      // Select corresponding front/back image
-      if (this.currentView === 'back' && this.galleryImages.length > 1) {
-        this.selectImage(1);
-      } else {
-        this.selectImage(0);
-      }
+      this.selectImage(findIndexForView(this.currentView));
     }
 
     tabs.forEach(tab => {
@@ -73,11 +75,7 @@ class ProductPageController {
         this.currentView = view;
         sessionStorage.setItem('sis_viewer_view', view);
 
-        if (view === 'front') {
-          this.selectImage(0);
-        } else if (view === 'back' && this.galleryImages.length > 1) {
-          this.selectImage(1);
-        }
+        this.selectImage(findIndexForView(view));
       });
     });
 
@@ -113,10 +111,30 @@ class ProductPageController {
       btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
     });
 
+    const activeView = this.galleryImages[idx].view;
+    if (activeView === 'front' || activeView === 'back') {
+      const matchingTab = document.querySelector(`.pdp-view-tab[data-view="${activeView}"]`);
+      const tabs = document.querySelectorAll('.pdp-view-tab');
+      const slider = document.getElementById('tab-slider');
+      if (matchingTab && slider) {
+        tabs.forEach(t => t.classList.remove('active'));
+        matchingTab.classList.add('active');
+        slider.style.left = `${matchingTab.offsetLeft}px`;
+        slider.style.width = `${matchingTab.offsetWidth}px`;
+        this.currentView = activeView;
+        sessionStorage.setItem('sis_viewer_view', activeView);
+      }
+    }
+
     if (stageStill) {
       stageStill.style.opacity = '0';
       setTimeout(() => {
         stageStill.src = this.galleryImages[idx].url;
+        if (this.galleryImages[idx].srcSet) {
+          stageStill.srcset = this.galleryImages[idx].srcSet;
+        } else {
+          stageStill.removeAttribute('srcset');
+        }
         stageStill.alt = this.galleryImages[idx].alt;
         stageStill.style.opacity = '1';
       }, 140);

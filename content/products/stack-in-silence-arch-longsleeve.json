@@ -187,52 +187,84 @@
   },
   "galleryImages": {
     "front": {
+      "url": "/assets/products/stack-in-silence-arch-longsleeve/front.webp",
+      "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/front-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/front-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/front-1600.webp 1600w",
       "width": 1024,
       "height": 1024,
-      "lqip": "data:image/webp;base64,UklGRioBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJgAAAABcFtr25p8wd2lsw0g3Z+/RwexbThM4cyhnesC7u4STx8REwCSqfD6bDa/R8FES2X7k2Zz0s8gHR1DND99PH8+pvmY4Zc+VFo/aa/LYT0AgXLLJ+NlHhFE+vhk8ZgmwFp5MHuUrQBAjs43erfziAQAkMWTY3rjRFT2BeBu0Wu54S9f2gJyVde/N9811z9lgPqLMcZB5T9xB1ZQOCBsAAAA8AMAnQEqGAAYAD7tbK5SKaWkIqgIATAdiWMAvdARHIqa3WIXeA5iAAD+5wgxcav+omJiiQRQSiZFAEG8dY+o9FEWIGohvOz6iI5c4guSrgfG1EvsZXcJ2+/9mmmy/f+ufX59pfB4+TSaIAAA",
-      "url": "/assets/products/stack-in-silence-arch-longsleeve/front.webp",
-      "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/front-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/front-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/front-1600.webp 1600w"
+      "label": "Flat Lay Front"
     },
     "back": {
+      "url": "/assets/products/stack-in-silence-arch-longsleeve/back.webp",
+      "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/back-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/back-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/back-1600.webp 1600w",
       "width": 1024,
       "height": 1024,
-      "lqip": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJgAAAABcFtr25p8uLt2ORmBlP+fHl3EtoEpfA93twWcKi649hExAfA39QTp85OE/hkrzs83ne5mXsDWR+yJ0laSb0rbUsJ+yxatnuSHT7WYDUCDikf56WMRabQ5Rn4hk9OCtyY9J9U8AEAtOeExgVtSAADaVHr92Dqd0l4BhEaPjUJw99vG4fcF6+eHG6F7hgjGCCF8TdOU4d5vB1ZQOCBWAAAAMAQAnQEqGAAYAD7taKtPKaYjojAYCAEwHYljAL5IEO/IIydUwR1q4WPAAP7nBhgusRi3WLZCJt3gAd4VSyK4/OmRLLuYcbFIZGAOUp0IysuV9sndAAA=",
-      "url": "/assets/products/stack-in-silence-arch-longsleeve/back.webp",
-      "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/back-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/back-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/back-1600.webp 1600w"
+      "label": "Flat Lay Back"
     },
+    "views": [
+      {
+        "id": "flat-front",
+        "label": "Flat Lay Front",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/front.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/front-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/front-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/front-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "flat-back",
+        "label": "Flat Lay Back",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/back.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/back-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/back-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/back-1600.webp 1600w",
+        "type": "back"
+      },
+      {
+        "id": "model-front",
+        "label": "Model Front",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/model-front.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/model-front-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/model-front-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/model-front-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "model-back",
+        "label": "Model Back",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/model-back.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/model-back-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/model-back-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/model-back-1600.webp 1600w",
+        "type": "back"
+      },
+      {
+        "id": "model-side",
+        "label": "Model Side Profile",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/model-side.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/model-side-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/model-side-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/model-side-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "flat-angled",
+        "label": "Flat Lay Folded",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/flat-angled.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/flat-angled-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/flat-angled-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/flat-angled-1600.webp 1600w",
+        "type": "front"
+      }
+    ],
     "details": [
       {
-        "width": 900,
-        "height": 579,
-        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYwCdMoArgAigWzPSHUvuqxJ8P8AA/uqWa6bdxym/3aIsbpggF7yBzZv3O6HNGVl7StJZyTaKTSRyjnp9Y30ThambvFXcR8SlyQ9O85jW/Wb58f5yml49HgqSlQO3bxlMoYYfUdrJfkSDJwnvFUIv5GBIAA==",
-        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark.webp",
-        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-1600.webp 1600w",
         "id": "chest-wordmark",
-        "caption": "Arched blade-serif wordmark",
-        "hotspot": "chest-wordmark",
-        "isGeneratedCrop": true
+        "caption": "Chest Wordmark",
+        "hotspot": "front",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-1600.webp 1600w"
       },
       {
-        "width": 389,
-        "height": 900,
-        "lqip": "data:image/webp;base64,UklGRkIBAABXRUJQVlA4WAoAAAAQAAAAFwAANwAAQUxQSL4AAAABgJpt27Ll+d3dkwuaWOB3TTR3yO6JAYgQOViAAcgOjebu7u7O/ckAETEBJC4cvHhHBnvnn9+hS0/vLD+ANV2hdMMvIMqbQwnLz0GkGngGkW8WJSg+BpGi/wlEzrE3kCC9DyJZ3wOIHKNvIEFoC0SSjjsQmUZef3i7WHn5GxUtvL+/P28MpUtu/iFqvLyaaC+QUfT6H6SpyVqERBS++s/v7AvxXhgWYd8126Ksi/BGlDdisCjvRWBR3ojxXvQbVlA4IF4AAADQBACdASoYADgAPtlcp02oJaOiM+qpABsJZQDMHDcewwaqnkkVVxPlnAS8/2T8oAD+7+7QX8nkzfwSATDS6s3lieRapPDPQhaMHIMJoBCe1w0UkyDDND1HWW5tAAAA",
-        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script.webp",
-        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-1600.webp 1600w",
         "id": "sleeve-script",
-        "caption": "Calligraphy sleeve flourishes",
-        "hotspot": "sleeve-script",
-        "isGeneratedCrop": true
+        "caption": "Sleeve Script",
+        "hotspot": "sleeves",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-1600.webp 1600w"
       },
       {
-        "width": 900,
-        "height": 833,
-        "lqip": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACwBQCdASoYABYAPu1qrVEppaQiqAqpMB2JZQCuHafjoTlMAgFZ657WGtA3/a7OCfTlLM/CKgAA/psRZuxQPmQwcmy/40G7zRcsMvRNCXvqrSHAUzDPUq8i5fegi1N2NZfc0KV3BlyqzyDcs91EleAHrn8WvlefT6tDMP27pO2N40hTg3X/SU/PK9pbRWNGh/MVfd7Sa6uXPn3Ui3pmLQRa4RNwpv2KKAMDPfWQGjws+COC+eAyCXndac7S38eVdzXekanQvBYid3x4LAAAAAAA",
-        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/sunfade.webp",
-        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/sunfade-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/sunfade-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/sunfade-1600.webp 1600w",
         "id": "sunfade",
-        "caption": "Lived-in vintage gradient",
-        "hotspot": "sunfade",
-        "isGeneratedCrop": true
+        "caption": "Sunfade Wash",
+        "hotspot": "fabric",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/sunfade.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/sunfade-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/sunfade-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/sunfade-1600.webp 1600w"
       }
     ]
   }

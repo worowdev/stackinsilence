@@ -196,63 +196,77 @@
   },
   "galleryImages": {
     "front": {
+      "url": "/assets/products/money-rose-resort-shirt/front.webp",
+      "srcSet": "/assets/products/money-rose-resort-shirt/front-480.webp 480w, /assets/products/money-rose-resort-shirt/front-960.webp 960w, /assets/products/money-rose-resort-shirt/front-1600.webp 1600w",
       "width": 1024,
       "height": 1024,
-      "lqip": "data:image/webp;base64,UklGRmYBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSLUAAAABgGJb27LqxR2iJ6lQidDcItFtECyiu8MMbAAwCx2FO9dxvv+71iNiAuAX04VCOg6yNDmZpGRkIixNbPB+Pr8PYho2CsfUmZ7OD0/TrpnziKFtrc/Im7aOAUBSNWZnwrOmmkSOfJwxfkYpoBjhGCsBSJ7j6Qvt63T0kgBAUM700PrpigDumdQCWpHChMekPAESYCpgK/6m5P7l7ePrdPr6eHvZpxFArtU7nK5wyOV06HUK+B8BAFZQOCCKAAAAsAQAnQEqGAAYAD7tcK9SKaYkIqgIATAdiUAVw4IljQ5WDsdHnyagXMdu12coAAD+5yAhCPbc0IWYfgaGrmod5FpGSKZIklo5WQwhAeOjX0U6EODFzlWTh4Y1Y+d+riUihahag7jhv6uyjq+OPyfB1NG5PNJtAlF7xNMGWX4S2jHXzVnS/X33f6AA",
-      "url": "/assets/products/money-rose-resort-shirt/front.webp",
-      "srcSet": "/assets/products/money-rose-resort-shirt/front-480.webp 480w, /assets/products/money-rose-resort-shirt/front-960.webp 960w, /assets/products/money-rose-resort-shirt/front-1600.webp 1600w"
+      "label": "Flat Lay Front"
     },
     "back": {
+      "url": "/assets/products/money-rose-resort-shirt/back.webp",
+      "srcSet": "/assets/products/money-rose-resort-shirt/back-480.webp 480w, /assets/products/money-rose-resort-shirt/back-960.webp 960w, /assets/products/money-rose-resort-shirt/back-1600.webp 1600w",
       "width": 1024,
       "height": 1024,
-      "lqip": "data:image/webp;base64,UklGRj4BAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSLAAAAABcGLb1rK833CpmqRCpUlzi0RJMAcW1d1hBtZZzMIn4e7u3iNiAuCLSRwO6RWoINBuBwXoM1SZp7Y5Hrd1r4z2CF1b6hyONw+dso5+iywvjI4Pj4sKMgAiyXWOT3fzUgR1bY8v3LlRENVf0RQDILb5Yf/Y/rCwIwDAToQqj1WDSTZcU7DoYwmMDLeRZxD4sPjHJR7xzZbr7f5w2G/Xy1nwARAqVWaLzemwWsxqpQj+I1ZQOCBoAAAA8AMAnQEqGAAYAD7taK9QqaWkKqgKqVAdiUAVw4ImrK71tqrl8JgZQAD+5yAWMcQl38PYei7iAQ5Z+AAqBO4RqXn8hmJbWITkOdvjO/trotV6VGSBixPelP5Tf3ns6dNzdoopdn4YAAA=",
-      "url": "/assets/products/money-rose-resort-shirt/back.webp",
-      "srcSet": "/assets/products/money-rose-resort-shirt/back-480.webp 480w, /assets/products/money-rose-resort-shirt/back-960.webp 960w, /assets/products/money-rose-resort-shirt/back-1600.webp 1600w"
+      "label": "Flat Lay Back"
     },
+    "views": [
+      {
+        "id": "flat-front",
+        "label": "Flat Lay Front",
+        "url": "/assets/products/money-rose-resort-shirt/front.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/front-480.webp 480w, /assets/products/money-rose-resort-shirt/front-960.webp 960w, /assets/products/money-rose-resort-shirt/front-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "flat-back",
+        "label": "Flat Lay Back",
+        "url": "/assets/products/money-rose-resort-shirt/back.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/back-480.webp 480w, /assets/products/money-rose-resort-shirt/back-960.webp 960w, /assets/products/money-rose-resort-shirt/back-1600.webp 1600w",
+        "type": "back"
+      },
+      {
+        "id": "model-front",
+        "label": "Model Front",
+        "url": "/assets/products/money-rose-resort-shirt/model-front.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/model-front-480.webp 480w, /assets/products/money-rose-resort-shirt/model-front-960.webp 960w, /assets/products/money-rose-resort-shirt/model-front-1600.webp 1600w",
+        "type": "front"
+      },
+      {
+        "id": "model-back",
+        "label": "Model Back",
+        "url": "/assets/products/money-rose-resort-shirt/model-back.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/model-back-480.webp 480w, /assets/products/money-rose-resort-shirt/model-back-960.webp 960w, /assets/products/money-rose-resort-shirt/model-back-1600.webp 1600w",
+        "type": "back"
+      }
+    ],
     "details": [
       {
-        "width": 277,
-        "height": 900,
-        "lqip": "data:image/webp;base64,UklGRn4BAABXRUJQVlA4WAoAAAAQAAAAFwAATQAAQUxQSEQAAAABmWWI6H8IbCNJcrJ7+j8v8vcxSUSDLY2ICZiAOfzNT1xwRglBBECXBqRcCamUVLqmlFRSSMG5MIJz2gshlDLKBLhtAVZQOCAUAQAAUAgAnQEqGABOAD7tbKtNqackIjAcyZkwHYlnAM2EGuLEsOCCPt6gjjJg10sDEfLQ+rEEnfIzy5bWadeqCV8jB8PPjdYuFrVhZfDsAP7nN/AHwGSkbknxaBdJa5N9KCmhkQAftLr/9aRB8BZ5S3QnhxU/Bra9XoABS1KmmVs/DrlPWp6XBxHxBfdb43RFKDqNm98xCPJGWD8V+BHvyxAL763h0rYCfEvyIxewKrZwV+8R0JUgA79Es2g4uVIkH9Hz/OfN3+9BAiSWuoq5no3d/YJ2VBKoK0DiESHzLGtfWCDQMZFT++HtegOLKJzYFZFm0skCYJLehm2nVP/SCt3G0uvknh94cYq3OWsGTzMePfDGCMAA",
-        "url": "/assets/products/money-rose-resort-shirt/details/placket-script.webp",
-        "srcSet": "/assets/products/money-rose-resort-shirt/details/placket-script-480.webp 480w, /assets/products/money-rose-resort-shirt/details/placket-script-960.webp 960w, /assets/products/money-rose-resort-shirt/details/placket-script-1600.webp 1600w",
         "id": "placket-script",
-        "caption": "Tattoo-style calligraphy",
-        "hotspot": "placket-script",
-        "isGeneratedCrop": true
+        "caption": "Placket Script",
+        "hotspot": "placket",
+        "url": "/assets/products/money-rose-resort-shirt/details/placket-script.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/details/placket-script-480.webp 480w, /assets/products/money-rose-resort-shirt/details/placket-script-960.webp 960w, /assets/products/money-rose-resort-shirt/details/placket-script-1600.webp 1600w"
       },
       {
-        "width": 658,
-        "height": 900,
-        "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4WAoAAAAQAAAAFwAAIAAAQUxQSDoAAAABuYzofxgYRZIkZXc5ReIQg3OPBfh1R0xA9uHvmmUa0EorSIF0wdFQEHjcdmwKcEYoA8fARKDgNXwFVlA4IG4AAACQBACdASoYACEAPu1iqk4pv6OiNVQIA/AdiWUAvKQ5alBoEe8vben4nVBPWUAA/up1mE6PxaF+QfFt5SfnpWwIoB/nj29RpbDFiAELEyA8TB+A+Igi3GUb+GtFh4RW//CwiKqYgnNxFvjVJkAAAA==",
-        "url": "/assets/products/money-rose-resort-shirt/details/rose.webp",
-        "srcSet": "/assets/products/money-rose-resort-shirt/details/rose-480.webp 480w, /assets/products/money-rose-resort-shirt/details/rose-960.webp 960w, /assets/products/money-rose-resort-shirt/details/rose-1600.webp 1600w",
         "id": "rose",
-        "caption": "Banknote rose bloom",
+        "caption": "The Rose",
         "hotspot": "rose",
-        "isGeneratedCrop": true
+        "url": "/assets/products/money-rose-resort-shirt/details/rose.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/details/rose-480.webp 480w, /assets/products/money-rose-resort-shirt/details/rose-960.webp 960w, /assets/products/money-rose-resort-shirt/details/rose-1600.webp 1600w"
       },
       {
-        "width": 900,
-        "height": 900,
-        "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoYABgAPuFiq02opiQiMAwBEBwJQBibD237iMZr/HjHuXVZI1m8mt0xEAD++hDFKRo8vw8C7VGl4B6qp6/G4LUF30mcmpXkKj6OU4+vORTkehe52j7rbd+P7pHOHwamxQ/JCL8yzMnbdBRoGk2lz9kdBukacOwivsog3kQAFfb5NOAA",
-        "url": "/assets/products/money-rose-resort-shirt/details/pocket-wordmark.webp",
-        "srcSet": "/assets/products/money-rose-resort-shirt/details/pocket-wordmark-480.webp 480w, /assets/products/money-rose-resort-shirt/details/pocket-wordmark-960.webp 960w, /assets/products/money-rose-resort-shirt/details/pocket-wordmark-1600.webp 1600w",
         "id": "pocket-wordmark",
-        "caption": "Arched pocket embroidery",
-        "hotspot": "pocket-wordmark",
-        "isGeneratedCrop": true
+        "caption": "Pocket Wordmark",
+        "hotspot": "pocket",
+        "url": "/assets/products/money-rose-resort-shirt/details/pocket-wordmark.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/details/pocket-wordmark-480.webp 480w, /assets/products/money-rose-resort-shirt/details/pocket-wordmark-960.webp 960w, /assets/products/money-rose-resort-shirt/details/pocket-wordmark-1600.webp 1600w"
       },
       {
-        "width": 900,
-        "height": 711,
-        "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoYABMAPu1qrFEppaQiqAqpMB2JZQDH5BGjJvbeyRYKrkU+ycL1DBMQAAD+50HT1U9cBwY8Adnkbz3jywyGmZBYQALnUiXunPxW1VJjnzWGDaP/Wh0v0ooWpZVIRFaIXAFoNcy0BOPArUUf/kt+AAAA",
-        "url": "/assets/products/money-rose-resort-shirt/details/collar.webp",
-        "srcSet": "/assets/products/money-rose-resort-shirt/details/collar-480.webp 480w, /assets/products/money-rose-resort-shirt/details/collar-960.webp 960w, /assets/products/money-rose-resort-shirt/details/collar-1600.webp 1600w",
         "id": "collar",
-        "caption": "Structured camp collar",
+        "caption": "Obsidian Collar",
         "hotspot": "collar",
-        "isGeneratedCrop": true
+        "url": "/assets/products/money-rose-resort-shirt/details/collar.webp",
+        "srcSet": "/assets/products/money-rose-resort-shirt/details/collar-480.webp 480w, /assets/products/money-rose-resort-shirt/details/collar-960.webp 960w, /assets/products/money-rose-resort-shirt/details/collar-1600.webp 1600w"
       }
     ]
   }

@@ -42,26 +42,38 @@ def generate_product_html(prod, all_products):
     # Filter other products for "Complete the set"
     other_products = [p for p in all_products.values() if p['handle'] != handle]
 
+    f_info = gallery.get('front', {})
+    b_info = gallery.get('back', {})
+
     # Build thumbnails HTML
     thumbs_html = []
-    # 1. Front
-    f_info = gallery['front']
-    thumbs_html.append(f"""
-      <button class="pdp-thumb-btn active" data-full-url="{f_info['url']}" data-alt="{prod['images']['frontAlt']}" aria-label="View Front Still" aria-selected="true">
-        <img class="pdp-thumb-img" src="{f_info['url']}" alt="{prod['images']['frontAlt']}" loading="lazy" />
-      </button>
-    """)
-    # 2. Back
-    b_info = gallery['back']
-    thumbs_html.append(f"""
-      <button class="pdp-thumb-btn" data-full-url="{b_info['url']}" data-alt="{prod['images']['backAlt']}" aria-label="View Back Still" aria-selected="false">
-        <img class="pdp-thumb-img" src="{b_info['url']}" alt="{prod['images']['backAlt']}" loading="lazy" />
-      </button>
-    """)
-    # 3. Crops
-    for c in gallery['details']:
+    views = gallery.get('views', [])
+    if views:
+        for idx, v in enumerate(views):
+            active_cls = " active" if idx == 0 else ""
+            selected_attr = "true" if idx == 0 else "false"
+            thumbs_html.append(f"""
+              <button class="pdp-thumb-btn{active_cls}" data-full-url="{v['url']}" data-srcset="{v.get('srcSet', '')}" data-view="{v.get('type', 'front')}" data-alt="{v['label']}" aria-label="View {v['label']}" aria-selected="{selected_attr}">
+                <img class="pdp-thumb-img" src="{v['url']}" alt="{v['label']}" loading="lazy" />
+              </button>
+            """)
+    else:
+        # Fallback
         thumbs_html.append(f"""
-          <button class="pdp-thumb-btn" data-full-url="{c['url']}" data-alt="{c['caption']}" aria-label="View {c['caption']}" aria-selected="false">
+          <button class="pdp-thumb-btn active" data-full-url="{f_info['url']}" data-srcset="{f_info.get('srcSet', '')}" data-view="front" data-alt="{prod['images']['frontAlt']}" aria-label="View Front Still" aria-selected="true">
+            <img class="pdp-thumb-img" src="{f_info['url']}" alt="{prod['images']['frontAlt']}" loading="lazy" />
+          </button>
+        """)
+        thumbs_html.append(f"""
+          <button class="pdp-thumb-btn" data-full-url="{b_info['url']}" data-srcset="{b_info.get('srcSet', '')}" data-view="back" data-alt="{prod['images']['backAlt']}" aria-label="View Back Still" aria-selected="false">
+            <img class="pdp-thumb-img" src="{b_info['url']}" alt="{prod['images']['backAlt']}" loading="lazy" />
+          </button>
+        """)
+
+    # Detail close-up crops
+    for c in gallery.get('details', []):
+        thumbs_html.append(f"""
+          <button class="pdp-thumb-btn" data-full-url="{c['url']}" data-srcset="{c.get('srcSet', '')}" data-view="{c.get('hotspot', 'front')}" data-alt="{c['caption']}" aria-label="View {c['caption']}" aria-selected="false">
             <img class="pdp-thumb-img" src="{c['url']}" alt="{c['caption']}" loading="lazy" />
           </button>
         """)
@@ -70,10 +82,15 @@ def generate_product_html(prod, all_products):
     story_html = []
     for idx, s in enumerate(story):
         rev = " reversed" if idx % 2 == 1 else ""
-        # Find crop image if matching
-        crop_obj = next((c for c in gallery['details'] if c['hotspot'] == s['hotspot']), None)
-        img_url = crop_obj['url'] if crop_obj else f_info['url']
-        srcset = crop_obj['srcSet'] if crop_obj else f_info['srcSet']
+        s_hotspot = s.get('hotspot', '').lower().replace(' ', '-')
+        # Find crop image if matching by id or hotspot
+        crop_obj = next((c for c in gallery.get('details', []) if c['id'].lower() == s_hotspot or c['id'].replace('-', ' ') == s.get('hotspot', '').lower()), None)
+        if not crop_obj and idx < len(gallery.get('details', [])):
+            crop_obj = gallery.get('details', [])[idx]
+
+        f_info = gallery.get('front', {})
+        img_url = crop_obj['url'] if crop_obj else f_info.get('url', '')
+        srcset = crop_obj.get('srcSet', '') if crop_obj else f_info.get('srcSet', '')
         story_html.append(f"""
           <div class="pdp-story-row{rev}">
             <div class="pdp-story-media">

@@ -43,7 +43,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--header-height);
+  height: 64px;
   background: var(--c-cream-wash);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -71,15 +71,17 @@
 }
 
 .pdp-wordmark-link {
-  display: block;
-  height: 28px;
-  opacity: 0.92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  opacity: 0.95;
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
 .pdp-wordmark-link:hover {
   opacity: 1;
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .pdp-wordmark-img {
@@ -881,11 +883,28 @@
   width: 100%;
   background: var(--c-cream-wash-dense);
   border-top: 1px solid var(--c-border-subtle);
-  padding: 48px 32px 32px;
+  padding: 56px 32px 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
+}
+
+.pdp-footer-wordmark-link {
+  display: inline-block;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.pdp-footer-wordmark-link:hover {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.pdp-footer-wordmark {
+  height: 52px;
+  width: auto;
+  opacity: 0.9;
+  object-fit: contain;
 }
 
 .pdp-footer-links {

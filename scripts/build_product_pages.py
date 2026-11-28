@@ -358,8 +358,8 @@ def generate_product_html(prod, all_products):
 
   <!-- Footer -->
   <footer class="pdp-footer">
-    <a href="/" aria-label="Stack In Silence Home">
-      <img src="/assets/wordmark_clean.png" alt="Stack In Silence" style="height: 24px; opacity: 0.8;" />
+    <a href="/" class="pdp-footer-wordmark-link" aria-label="Stack In Silence Home">
+      <img src="/assets/wordmark_clean.png" alt="Stack In Silence" class="pdp-footer-wordmark" />
     </a>
     <div class="pdp-footer-links">
       <a href="/#shop">Shop</a>

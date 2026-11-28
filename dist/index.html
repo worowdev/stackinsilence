@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/webp" href="/assets/wordmark.webp">
-  <script type="module" crossorigin src="/assets/index-DE_DJCDW.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CyaFwUB0.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="module" crossorigin src="/assets/main-BqNuTnre.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/cart-adoVjWtR.js">
+  <link rel="stylesheet" crossorigin href="/assets/cart-DKMqyWjU.css">
 </head>
 <body>
   <!-- App Container -->
@@ -28,11 +30,8 @@
           <span class="nav-btn-text">Menu</span>
         </button>
 
-        <!-- Shop / Cart Trigger (Right) -->
+        <!-- Cart Trigger (Right) -->
         <div class="nav-right-group">
-          <button id="btn-shop-toggle" class="nav-btn nav-btn-secondary" aria-label="Quick catalog view">
-            <span class="nav-btn-text">Shop ↗</span>
-          </button>
           <button id="btn-cart" class="nav-btn nav-btn-cart" aria-label="Open shopping bag" aria-expanded="false" aria-controls="cart-drawer">
             <span class="cart-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -97,7 +96,6 @@
             <div class="garment-pin" aria-hidden="true">
               <span class="pin-dot"></span>
               <span class="pin-text">Arch Longsleeve</span>
-              <span class="pin-price">$110</span>
             </div>
           </div>
 
@@ -120,7 +118,6 @@
             <div class="garment-pin" aria-hidden="true">
               <span class="pin-dot"></span>
               <span class="pin-text">All We Need Tee</span>
-              <span class="pin-price">$85</span>
             </div>
           </div>
 
@@ -143,7 +140,6 @@
             <div class="garment-pin" aria-hidden="true">
               <span class="pin-dot"></span>
               <span class="pin-text">Money Rose Shirt</span>
-              <span class="pin-price">$125</span>
             </div>
           </div>
         </div>
@@ -154,10 +150,6 @@
             <span class="microcopy-icon" aria-hidden="true">✦</span>
             <span class="microcopy-text">Hover to turn. Click to explore.</span>
           </div>
-          <button id="btn-quick-catalog" class="quick-catalog-pill" aria-label="Browse full Drop 01 catalog">
-            <span>Shop the collection</span>
-            <span class="pill-arrow" aria-hidden="true">→</span>
-          </button>
         </div>
       </div>
     </main>
@@ -204,9 +196,12 @@
       <div class="viewer-backdrop" id="viewer-backdrop"></div>
 
       <div class="viewer-layer" id="viewer-layer">
-        <!-- Top Toolbar (Close button on top-right) -->
+        <!-- Top Toolbar (Logo in center, Close button on top-right) -->
         <div class="viewer-header-row" id="viewer-header-row">
           <div class="viewer-header-spacer"></div>
+          <div class="viewer-header-center">
+            <img src="/assets/wordmark_clean.png" alt="Stack In Silence" class="viewer-wordmark-img" />
+          </div>
           <button id="viewer-close" class="viewer-close-btn" aria-label="Close product viewer">
             <span class="close-text">Close</span>
             <span class="close-icon" aria-hidden="true">✕</span>
@@ -276,23 +271,6 @@
             <span>View details</span>
             <span class="cta-arrow" aria-hidden="true">→</span>
           </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Shop / Catalog Drawer (The fast-path catalog for immediate purchasing) -->
-    <div id="catalog-drawer" class="drawer-modal catalog-drawer" aria-hidden="true">
-      <div class="drawer-backdrop" id="catalog-backdrop"></div>
-      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="catalog-heading">
-        <div class="drawer-header">
-          <h2 id="catalog-heading" class="drawer-title">Drop 01 Collection</h2>
-          <button id="catalog-close" class="drawer-close" aria-label="Close catalog">✕</button>
-        </div>
-        <div class="drawer-content">
-          <p class="catalog-intro">Three master-crafted silhouettes. Pure cotton garments on a custom steel rail.</p>
-          <div class="catalog-grid" id="catalog-grid">
-            <!-- Dynamically populated from products.json -->
-          </div>
         </div>
       </div>
     </div>
@@ -375,9 +353,7 @@
           </nav>
 
           <div class="menu-contact-info">
-            <div class="contact-label">STUDIO HEADQUARTERS</div>
-            <div class="contact-val">Paris • Tokyo • New York</div>
-            <div class="contact-label" style="margin-top: 12px;">CURRENCY</div>
+            <div class="contact-label">CURRENCY</div>
             <div class="contact-val">USD ($) — International shipping available</div>
           </div>
         </div>

@@ -568,6 +568,7 @@ html, body {
 
 /* Top Toolbar Row */
 .viewer-header-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -576,6 +577,30 @@ html, body {
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   z-index: 220;
+}
+
+.viewer-header-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.viewer-wordmark-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(67, 44, 31, 0.06));
+}
+
+@media (max-width: 768px) {
+  .viewer-wordmark-img {
+    height: 32px;
+  }
 }
 
 .viewer-meta-left {

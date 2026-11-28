@@ -158,7 +158,8 @@ def generate_product_html(prod, all_products):
   <meta property="og:image" content="{f_info['url']}" />
   <meta property="og:url" content="https://stackinsilence.com/products/{handle}/" />
   
-  <link rel="icon" type="image/webp" href="/assets/wordmark.webp" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
   <!-- Preload Critical LCP Hero Image -->
   <link rel="preload" as="image" href="{f_info['url']}" fetchpriority="high" />

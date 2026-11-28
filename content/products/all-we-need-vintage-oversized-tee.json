@@ -1,0 +1,237 @@
+{
+  "handle": "all-we-need-vintage-oversized-tee",
+  "slug": "all-we-need-tee",
+  "title": "All We Need \u2014 Vintage Oversized Tee",
+  "subtitle": "Vintage Oversized Graphic Tee",
+  "collection": "All We Need",
+  "drop": "First Drop",
+  "gender": "Unisex",
+  "color": "Sand (washed beige)",
+  "printColor": "Espresso brown + grayscale cash-roll graphic",
+  "price": {
+    "value": 48.0,
+    "formatted": "$48.00",
+    "currency": "USD",
+    "placeholder": true
+  },
+  "sizes": [
+    {
+      "id": "S",
+      "label": "S",
+      "available": true
+    },
+    {
+      "id": "M",
+      "label": "M",
+      "available": true
+    },
+    {
+      "id": "L",
+      "label": "L",
+      "available": true
+    },
+    {
+      "id": "XL",
+      "label": "XL",
+      "available": true
+    },
+    {
+      "id": "2XL",
+      "label": "2XL",
+      "available": true
+    }
+  ],
+  "sizeChart": {
+    "placeholder": true,
+    "unit": "inches",
+    "columns": [
+      "Size",
+      "Chest",
+      "Length",
+      "Shoulder",
+      "Sleeve"
+    ],
+    "rows": [
+      [
+        "S",
+        "44.0",
+        "28.5",
+        "21.5",
+        "8.5"
+      ],
+      [
+        "M",
+        "46.5",
+        "29.5",
+        "22.5",
+        "9.0"
+      ],
+      [
+        "L",
+        "49.0",
+        "30.5",
+        "23.5",
+        "9.5"
+      ],
+      [
+        "XL",
+        "51.5",
+        "31.5",
+        "24.5",
+        "10.0"
+      ],
+      [
+        "2XL",
+        "54.0",
+        "32.5",
+        "25.5",
+        "10.5"
+      ]
+    ]
+  },
+  "shortLine": "Quiet on the front. Loud on the back. A sand-washed oversized tee with the name arched across the chest and a roll of hundreds spray-painted into the truth.",
+  "oneLiner": "Quiet front. Loud back.",
+  "poem": [
+    "Washed in sand, worn like it's already yours.",
+    "Up front, a name arched in espresso: quiet, certain, no noise.",
+    "Turn around and the silence breaks:",
+    "spray-paint letters bleeding at the edges,",
+    "a roll of hundreds bound tight,",
+    "one sentence everybody's thinking.",
+    "Stack in silence. All we need is money."
+  ],
+  "description": "The All We Need Vintage Oversized Tee is built for the ones who stack in silence. A snow-washed, sand-toned 100% cotton blank with a boxy drop-shoulder fit, finished with our arched wordmark on the chest and a spray-paint 'All We Need Is Money' graphic with a cash roll on the back.",
+  "whyYoullWantIt": [
+    "Vintage snow-wash finish with a naturally lived-in, faded look",
+    "Relaxed, oversized boxy fit with drop shoulders",
+    "Soft 100% cotton with real weight (275 gsm)",
+    "Front and back designs: understated from the front, a statement from the back",
+    "Unisex, easy to style with baggy denim, cargos, or shorts"
+  ],
+  "specs": {
+    "fitAndConstruction": {
+      "Fit": "Oversized / boxy",
+      "Neckline": "Round neck (crew)",
+      "Sleeve style": "Drop shoulder",
+      "Sleeve length": "Short sleeve",
+      "Gender": "Unisex"
+    },
+    "fabric": {
+      "Material": "100% cotton",
+      "Fabric weight": "275 gsm (8.1 oz)",
+      "Thickness": "Moderate",
+      "Breathability": "Moderate",
+      "Finish": "Snow wash (mineral wash, all-over distressed look)"
+    },
+    "style": {
+      "Style": "Basics / Casual / Street",
+      "Season": "Summer"
+    },
+    "print": {
+      "Front": "'STACK IN SILENCE' arched wordmark, espresso brown",
+      "Back": "'ALL WE NEED IS MONEY' spray-paint lettering + grayscale cash-roll graphic"
+    }
+  },
+  "designBreakdown": [
+    {
+      "area": "Front",
+      "title": "The Name",
+      "caption": "The arched crown wordmark",
+      "hotspot": "chest wordmark",
+      "text": "'STACK IN SILENCE' wordmark, arched upward in curved, tapered blade-style serif lettering. Tall, sharp, and slightly stretched at the ends, sitting just below the collar in deep espresso brown."
+    },
+    {
+      "area": "Back Lettering",
+      "title": "The Truth",
+      "caption": "Spray-paint block lettering",
+      "hotspot": "back lettering",
+      "text": "'ALL WE NEED IS MONEY' in heavy, spray-paint style block letters with soft, fuzzy airbrushed edges across the upper back."
+    },
+    {
+      "area": "Back Centerpiece",
+      "title": "The Roll",
+      "caption": "Grayscale cash roll",
+      "hotspot": "cash roll",
+      "text": "A grayscale roll of hundred-dollar bills held with a rubber band, centered over the word 'NEED', creating a visual riddle you finish yourself."
+    }
+  ],
+  "care": [
+    "Machine wash at 30\u00b0C (gentle cycle)",
+    "Do not bleach",
+    "Tumble dry low",
+    "Iron at low temperature; avoid ironing directly on the print",
+    "Do not dry clean",
+    "Wash inside out to keep the vintage print looking fresh"
+  ],
+  "customerNotes": {
+    "wash": "Every tee goes through a mineral snow-wash, so no two pieces look exactly the same. Slight variations in shade and texture are part of the vintage character, not a flaw.",
+    "fit": "Cut oversized with a boxy drop-shoulder shape. For a true oversized look, order your normal size. If you prefer a closer fit, size down."
+  },
+  "shippingAndReturns": {
+    "placeholder": true,
+    "shipping": "Orders are processed within 1\u20132 business days. Standard delivery within 3\u20135 business days across the US. Complimentary shipping on orders over $150.",
+    "returns": "We accept returns of unworn, unwashed items with tags attached within 14 days of delivery. Return shipping is free on exchanges."
+  },
+  "seo": {
+    "pageTitle": "All We Need Vintage Oversized Tee | Stack In Silence",
+    "metaDescription": "Sand-washed 100% cotton oversized tee with an arched Stack In Silence wordmark and a spray-paint 'All We Need Is Money' cash-roll back graphic. Boxy drop-shoulder streetwear fit.",
+    "keywords": "oversized graphic tee, vintage wash streetwear tee, money graphic tee, boxy fit t-shirt, Stack In Silence"
+  },
+  "images": {
+    "front": "/assets/products/all-we-need-vintage-oversized-tee/front.png",
+    "back": "/assets/products/all-we-need-vintage-oversized-tee/back.png",
+    "frontAlt": "Sand-washed oversized tee with the 'Stack In Silence' arched wordmark in espresso brown on the chest",
+    "backAlt": "Back of the oversized tee with spray-paint 'All We Need Is Money' lettering and a rolled stack of hundred-dollar bills"
+  },
+  "galleryImages": {
+    "front": {
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRjoBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSKwAAAABBii2tS2rvp/kro0ZMAFoltwhEZmZRSrNIVEdotv1237/3z/R3zciJgDfvjEcC2GMjHrcxe7x+7D/PnaKbpCr9SdoUssF4Br/ApAanJZnKIAHHq36H4xqGs6+oJOcatlvPZRVsfYE3T1SJD8EHiE8Ch/EEE1tgZ8dIcc5L7RNDCM3YZ9aQla0F24RhpnFvelrTXA8QcTxBMnfvC8yDA3BqIWz2IDIWaNBA3vfVlA4IGgAAABQBACdASoYABgAPu1qq0+ppiOiMBgIATAdiWMNsAVbqHRrDsDzJ1NEzpgAAP7vsoOXvEnVkH6Ii1eQ3G6VJq6CyqIYpe8s9SzFN9Ljx26Atg4X0BLKow//hGHxWqA0K69/VE19goVAAA==",
+      "url": "/assets/products/all-we-need-vintage-oversized-tee/front.webp",
+      "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/front-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/front-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/front-1600.webp 1600w"
+    },
+    "back": {
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRjABAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSKUAAAABcKpt25p8W8Ld2s5gR7CIu6SlRc6Mn0yE5pHoi7h7++ffEj0iJgD+voNPclySd9gJNcjmJcuvDWmEUUHyVSy/JIhgpJ+C/EmMVaSvoPthK/GL+4oWga5isxcwq77tvKomno5iu+MxpO8KpRhKlXsGAJxthU62mO2EKm0ngHBS5OIMMy/JykkAqEzPzVhrNLQckVjzPK0AsAnBw7i9SDfjERIs/G8AVlA4IGQAAADQAwCdASoYABgAPu1qrFEppaQiqAqpMB2JZQtwASboIGrmlZmrxwAA/u7xH4SzcUJfJtSIg1mwJVGWNoCY3SqLjo7C5PCCLHoB2js5j13Mn28QnMSIJFuOmNXR22o+xHwWzAAA",
+      "url": "/assets/products/all-we-need-vintage-oversized-tee/back.webp",
+      "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/back-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/back-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/back-1600.webp 1600w"
+    },
+    "details": [
+      {
+        "width": 900,
+        "height": 535,
+        "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYAA4APu1kqU2ppaQiMAgBMB2JZQCw7DKK07DgAAD+79mAwKYaFvsctF7FTjp7JDyOAA==",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/chest-wordmark-1600.webp 1600w",
+        "id": "chest-wordmark",
+        "caption": "The arched crown wordmark",
+        "hotspot": "chest-wordmark",
+        "isGeneratedCrop": true
+      },
+      {
+        "width": 900,
+        "height": 891,
+        "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSB0AAAABHyAQSPyxZhogjYgIC0TaNuXz7+vKjiP6n8EcAQBWUDggbAAAANAEAJ0BKhgAGAA+7WyuUKmmJCKoCqkwHYlnAMNwETPWBcNd5ZztveoVaQmSUsAAAP7vtapVRbQdzOCAW8JiIxvirOpvdEakqXNLXnUd0x1pcWrXLjv1noW4feR4HInyBKBWX6gBApzu9OAAAA==",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/back-lettering.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/back-lettering-1600.webp 1600w",
+        "id": "back-lettering",
+        "caption": "Spray-paint block lettering",
+        "hotspot": "back-lettering",
+        "isGeneratedCrop": true
+      },
+      {
+        "width": 877,
+        "height": 900,
+        "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBQCdASoYABkAPu1sq1EppiOiqAqpMB2JZwDCgmwAV4TDzVhG07L/ob6PXyEZE7gAAP7ofJHS8O68w1kmkJkYDTxqpGgOts4fiamla4lh4v2EwwBzrmDm4hS9f4Px9zNRsbUhO/8IrX60OIdFGigNYt2X6ZxYCxtuhAHb0qeJKieJhHV7sbVTIW+QNWiESaYai1L22HPSX4oAAAA=",
+        "url": "/assets/products/all-we-need-vintage-oversized-tee/details/cash-roll.webp",
+        "srcSet": "/assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-480.webp 480w, /assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-960.webp 960w, /assets/products/all-we-need-vintage-oversized-tee/details/cash-roll-1600.webp 1600w",
+        "id": "cash-roll",
+        "caption": "Grayscale cash roll",
+        "hotspot": "cash-roll",
+        "isGeneratedCrop": true
+      }
+    ]
+  }
+}

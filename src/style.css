@@ -2,6 +2,27 @@
    STACK IN SILENCE — Core Design Tokens & Architectural Stylesheet
    ========================================================================== */
 
+/* Cross-Document View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(garment-stage),
+::view-transition-new(garment-stage) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewer-modal.open .viewer-canvas-wrap {
+  view-transition-name: garment-stage;
+}
+
 :root {
   /* Brand Palette */
   --c-espresso: #432c1f;
@@ -917,6 +938,7 @@ html, body {
   gap: 8px;
   background: none;
   border: none;
+  text-decoration: none;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
@@ -1440,7 +1462,7 @@ html, body {
 }
 
 @media (max-width: 600px) {
-  :root {
+    :root {
     --header-height: 48px;
   }
 

@@ -17,7 +17,7 @@
     {
       "slug": "arch-longsleeve",
       "name": "Stack In Silence Arch Longsleeve",
-      "subtitle": "Heavyweight Vintage Script Longsleeve",
+      "subtitle": "Vintage Script Longsleeve",
       "price": "$110.00",
       "priceNumber": 110.0,
       "hookXPct": 21.86,
@@ -30,7 +30,7 @@
       },
       "description": "Signature arched 'STACK IN SILENCE' logo across the chest with ornate calligraphy running down both sleeves. Custom heavyweight cotton cut in a relaxed, boxy silhouette.",
       "details": [
-        "100% Heavyweight organic cotton (300 GSM)",
+        "100% Midweight organic (230 GSM) cotton (300 GSM)",
         "Dual sleeve script calligraphy screenprint",
         "Ribbed collar and cuffs",
         "Preshrunk vintage wash finish",
@@ -363,7 +363,8 @@
             "label": "Flat Lay Lifestyle"
           }
         ]
-      }
+      },
+      "handle": "stack-in-silence-arch-longsleeve"
     },
     {
       "slug": "all-we-need-tee",
@@ -704,7 +705,8 @@
             "label": "Flat Lay Back"
           }
         ]
-      }
+      },
+      "handle": "all-we-need-vintage-oversized-tee"
     },
     {
       "slug": "money-rose-shirt",
@@ -1045,7 +1047,8 @@
             "label": "Flat Lay Back"
           }
         ]
-      }
+      },
+      "handle": "money-rose-resort-shirt"
     }
   ]
 }

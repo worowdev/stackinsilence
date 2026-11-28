@@ -38,12 +38,6 @@ async function initStorefront() {
     initMenuDrawer(viewer);
     window.openCatalogDrawer = openCatalogDrawer;
 
-    // 6. Connect viewer footer "View in the shop →" button
-    document.getElementById('viewer-shop-link')?.addEventListener('click', () => {
-      viewer.close();
-      openCatalogDrawer();
-    });
-
     document.getElementById('btn-shop-toggle')?.addEventListener('click', openCatalogDrawer);
     document.getElementById('btn-quick-catalog')?.addEventListener('click', openCatalogDrawer);
 

@@ -1,0 +1,239 @@
+{
+  "handle": "stack-in-silence-arch-longsleeve",
+  "slug": "arch-longsleeve",
+  "title": "Stack In Silence Arch Longsleeve",
+  "subtitle": "Vintage Script Longsleeve",
+  "collection": "All We Need",
+  "drop": "First Drop",
+  "gender": "Unisex",
+  "color": "Cream / bone white with a sunfade gradient",
+  "printColor": "Espresso brown",
+  "price": {
+    "value": 52.0,
+    "formatted": "$52.00",
+    "currency": "USD",
+    "placeholder": true
+  },
+  "sizes": [
+    {
+      "id": "S",
+      "label": "S",
+      "available": true
+    },
+    {
+      "id": "M",
+      "label": "M",
+      "available": true
+    },
+    {
+      "id": "L",
+      "label": "L",
+      "available": true
+    },
+    {
+      "id": "XL",
+      "label": "XL",
+      "available": true
+    },
+    {
+      "id": "2XL",
+      "label": "2XL",
+      "available": true
+    }
+  ],
+  "sizeChart": {
+    "placeholder": true,
+    "unit": "inches",
+    "columns": [
+      "Size",
+      "Chest",
+      "Length",
+      "Shoulder",
+      "Sleeve"
+    ],
+    "rows": [
+      [
+        "S",
+        "43.5",
+        "28.5",
+        "20.5",
+        "24.0"
+      ],
+      [
+        "M",
+        "46.0",
+        "29.5",
+        "21.5",
+        "24.5"
+      ],
+      [
+        "L",
+        "48.5",
+        "30.5",
+        "22.5",
+        "25.0"
+      ],
+      [
+        "XL",
+        "51.0",
+        "31.5",
+        "23.5",
+        "25.5"
+      ],
+      [
+        "2XL",
+        "53.5",
+        "32.5",
+        "24.5",
+        "26.0"
+      ]
+    ]
+  },
+  "shortLine": "A sun-faded cream longsleeve with the name arched across the chest and an 'all we need is money' script winding down both sleeves.",
+  "oneLiner": "The chest keeps the secret. The sleeves tell it.",
+  "poem": [
+    "Bone-white cotton, sun-faded like it's been lived in for years.",
+    "Across the chest, a name arched like a doorway, espresso on cream:",
+    "Stack In Silence, no volume needed.",
+    "Down both arms, a script winds like ink on an old ledger,",
+    "all we need is money, signed the way old money signs.",
+    "The chest keeps the secret. The sleeves let it out.",
+    "Stack in silence."
+  ],
+  "description": "The Stack In Silence Arch Longsleeve is built for the ones who stack in silence. A vintage-washed, midweight 100% cotton longsleeve with a sunfade gradient, a relaxed boxy cut, our arched wordmark on the chest, and a calligraphy 'All We Need Is Money' script winding down both sleeves.",
+  "whyYoullWantIt": [
+    "Vintage snow wash with a sunfade gradient for a lived-in, retro look",
+    "Loose, boxy silhouette with a clean straight hem and straight cuffs",
+    "Premium midweight cotton knit (230 gsm) with a ribbed crewneck collar",
+    "Chest wordmark and full-length sleeve script: simple up front, detailed on the arms",
+    "Unisex and easy to layer, great for spring and autumn, worn alone or under a jacket or open button-up"
+  ],
+  "specs": {
+    "fitAndConstruction": {
+      "Fit": "Loose / boxy",
+      "Neckline": "Round neck (crew) with ribbed collar",
+      "Sleeve length": "Long sleeve with straight cuffs",
+      "Sleeve style": "Drop-shoulder relaxed cut",
+      "Hem": "Straight hem",
+      "Gender": "Unisex"
+    },
+    "fabric": {
+      "Material": "100% cotton (knit)",
+      "Fabric weight": "230 gsm (6.8 oz), midweight",
+      "Thickness": "Moderate",
+      "Breathability": "Moderate",
+      "Finish": "Snow wash with sunfade gradient"
+    },
+    "style": {
+      "Style": "Basics / Casual / Preppy / Sporty / Street",
+      "Season": "Spring / Autumn"
+    },
+    "print": {
+      "Front": "'STACK IN SILENCE' arched wordmark, espresso brown",
+      "Sleeves": "'All We Need Is Money' calligraphic script down both sleeves, espresso brown",
+      "Back": "Plain body with sunfade gradient, no print"
+    }
+  },
+  "designBreakdown": [
+    {
+      "area": "Chest",
+      "title": "The Arched Gate",
+      "caption": "Arched blade-serif wordmark",
+      "hotspot": "chest wordmark",
+      "text": "'STACK IN SILENCE' arched upward in curved, tapered blade-style serif lettering. Tall, sharp, and stretched at the ends across the center chest."
+    },
+    {
+      "area": "Both Sleeves",
+      "title": "The Script",
+      "caption": "Calligraphy sleeve flourishes",
+      "hotspot": "sleeve script",
+      "text": "Ornate, tattoo-style calligraphy with long swirling flourishes spelling out 'All We Need Is Money' running vertically down the full length of both sleeves."
+    },
+    {
+      "area": "Fabric Body",
+      "title": "The Sunfade",
+      "caption": "Lived-in vintage gradient",
+      "hotspot": "sunfade",
+      "text": "A subtle, natural center sunfade gradient produced by individual snow washing, creating an authentic vintage lived-in tone."
+    }
+  ],
+  "care": [
+    "Machine wash at 30\u00b0C (gentle cycle)",
+    "Do not bleach",
+    "Tumble dry low",
+    "Iron at low temperature; avoid ironing directly on the print",
+    "Do not dry clean",
+    "Wash inside out to protect the calligraphy print along the sleeves"
+  ],
+  "customerNotes": {
+    "wash": "The vintage wash and sunfade gradient are finished piece by piece, so the placement and shade of the fade will vary slightly from the photos. That is part of the character, not a flaw.",
+    "fit": "Cut loose and boxy. For the intended relaxed look, order your normal size. If you prefer a closer fit, size down."
+  },
+  "shippingAndReturns": {
+    "placeholder": true,
+    "shipping": "Orders are processed within 1\u20132 business days. Standard delivery within 3\u20135 business days across the US. Complimentary shipping on orders over $150.",
+    "returns": "We accept returns of unworn, unwashed items with tags attached within 14 days of delivery. Return shipping is free on exchanges."
+  },
+  "seo": {
+    "pageTitle": "Stack In Silence Arch Longsleeve | Vintage Script Longsleeve",
+    "metaDescription": "Cream vintage-washed 100% cotton longsleeve with a sunfade gradient, an arched Stack In Silence wordmark on the chest and an 'All We Need Is Money' calligraphy script down both sleeves. Loose boxy streetwear fit.",
+    "keywords": "vintage wash long sleeve tee, oversized longsleeve, script sleeve print, sunfade longsleeve, boxy fit long sleeve, Stack In Silence"
+  },
+  "images": {
+    "front": "/assets/products/stack-in-silence-arch-longsleeve/front.png",
+    "back": "/assets/products/stack-in-silence-arch-longsleeve/back.png",
+    "frontAlt": "Cream vintage-washed longsleeve with the 'Stack In Silence' arched wordmark in espresso brown on the chest and calligraphy script down both sleeves",
+    "backAlt": "Back of the cream longsleeve with a plain sun-faded body and calligraphy script running down both sleeves"
+  },
+  "galleryImages": {
+    "front": {
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRioBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJgAAAABcFtr25p8wd2lsw0g3Z+/RwexbThM4cyhnesC7u4STx8REwCSqfD6bDa/R8FES2X7k2Zz0s8gHR1DND99PH8+pvmY4Zc+VFo/aa/LYT0AgXLLJ+NlHhFE+vhk8ZgmwFp5MHuUrQBAjs43erfziAQAkMWTY3rjRFT2BeBu0Wu54S9f2gJyVde/N9811z9lgPqLMcZB5T9xB1ZQOCBsAAAA8AMAnQEqGAAYAD7tbK5SKaWkIqgIATAdiWMAvdARHIqa3WIXeA5iAAD+5wgxcav+omJiiQRQSiZFAEG8dY+o9FEWIGohvOz6iI5c4guSrgfG1EvsZXcJ2+/9mmmy/f+ufX59pfB4+TSaIAAA",
+      "url": "/assets/products/stack-in-silence-arch-longsleeve/front.webp",
+      "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/front-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/front-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/front-1600.webp 1600w"
+    },
+    "back": {
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSJgAAAABcFtr25p8uLt2ORmBlP+fHl3EtoEpfA93twWcKi649hExAfA39QTp85OE/hkrzs83ne5mXsDWR+yJ0laSb0rbUsJ+yxatnuSHT7WYDUCDikf56WMRabQ5Rn4hk9OCtyY9J9U8AEAtOeExgVtSAADaVHr92Dqd0l4BhEaPjUJw99vG4fcF6+eHG6F7hgjGCCF8TdOU4d5vB1ZQOCBWAAAAMAQAnQEqGAAYAD7taKtPKaYjojAYCAEwHYljAL5IEO/IIydUwR1q4WPAAP7nBhgusRi3WLZCJt3gAd4VSyK4/OmRLLuYcbFIZGAOUp0IysuV9sndAAA=",
+      "url": "/assets/products/stack-in-silence-arch-longsleeve/back.webp",
+      "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/back-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/back-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/back-1600.webp 1600w"
+    },
+    "details": [
+      {
+        "width": 900,
+        "height": 579,
+        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYwCdMoArgAigWzPSHUvuqxJ8P8AA/uqWa6bdxym/3aIsbpggF7yBzZv3O6HNGVl7StJZyTaKTSRyjnp9Y30ThambvFXcR8SlyQ9O85jW/Wb58f5yml49HgqSlQO3bxlMoYYfUdrJfkSDJwnvFUIv5GBIAA==",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/chest-wordmark-1600.webp 1600w",
+        "id": "chest-wordmark",
+        "caption": "Arched blade-serif wordmark",
+        "hotspot": "chest-wordmark",
+        "isGeneratedCrop": true
+      },
+      {
+        "width": 389,
+        "height": 900,
+        "lqip": "data:image/webp;base64,UklGRkIBAABXRUJQVlA4WAoAAAAQAAAAFwAANwAAQUxQSL4AAAABgJpt27Ll+d3dkwuaWOB3TTR3yO6JAYgQOViAAcgOjebu7u7O/ckAETEBJC4cvHhHBnvnn9+hS0/vLD+ANV2hdMMvIMqbQwnLz0GkGngGkW8WJSg+BpGi/wlEzrE3kCC9DyJZ3wOIHKNvIEFoC0SSjjsQmUZef3i7WHn5GxUtvL+/P28MpUtu/iFqvLyaaC+QUfT6H6SpyVqERBS++s/v7AvxXhgWYd8126Ksi/BGlDdisCjvRWBR3ojxXvQbVlA4IF4AAADQBACdASoYADgAPtlcp02oJaOiM+qpABsJZQDMHDcewwaqnkkVVxPlnAS8/2T8oAD+7+7QX8nkzfwSATDS6s3lieRapPDPQhaMHIMJoBCe1w0UkyDDND1HWW5tAAAA",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/sleeve-script-1600.webp 1600w",
+        "id": "sleeve-script",
+        "caption": "Calligraphy sleeve flourishes",
+        "hotspot": "sleeve-script",
+        "isGeneratedCrop": true
+      },
+      {
+        "width": 900,
+        "height": 833,
+        "lqip": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACwBQCdASoYABYAPu1qrVEppaQiqAqpMB2JZQCuHafjoTlMAgFZ657WGtA3/a7OCfTlLM/CKgAA/psRZuxQPmQwcmy/40G7zRcsMvRNCXvqrSHAUzDPUq8i5fegi1N2NZfc0KV3BlyqzyDcs91EleAHrn8WvlefT6tDMP27pO2N40hTg3X/SU/PK9pbRWNGh/MVfd7Sa6uXPn3Ui3pmLQRa4RNwpv2KKAMDPfWQGjws+COC+eAyCXndac7S38eVdzXekanQvBYid3x4LAAAAAAA",
+        "url": "/assets/products/stack-in-silence-arch-longsleeve/details/sunfade.webp",
+        "srcSet": "/assets/products/stack-in-silence-arch-longsleeve/details/sunfade-480.webp 480w, /assets/products/stack-in-silence-arch-longsleeve/details/sunfade-960.webp 960w, /assets/products/stack-in-silence-arch-longsleeve/details/sunfade-1600.webp 1600w",
+        "id": "sunfade",
+        "caption": "Lived-in vintage gradient",
+        "hotspot": "sunfade",
+        "isGeneratedCrop": true
+      }
+    ]
+  }
+}

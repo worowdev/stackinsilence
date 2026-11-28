@@ -175,12 +175,16 @@ export class ProductViewer {
       this.navigateMedia(1);
     });
 
-    // "View in the shop ->"
-    this.shopLink?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.close();
-      const openCatalog = window.openCatalogDrawer;
-      if (typeof openCatalog === 'function') openCatalog();
+    // "View details ->" link to PDP
+    this.shopLink?.addEventListener('click', () => {
+      // Pass the active view (front/back) to sessionStorage
+      const currentMode = (this.currentMode === 'back') ? 'back' : 'front';
+      sessionStorage.setItem('sis_viewer_view', currentMode);
+      const product = this.products[this.currentIndex];
+      if (product) {
+        sessionStorage.setItem('sis_viewer_slug', product.slug);
+      }
+      // Allow natural navigation so View Transition executes smoothly
     });
 
     // Drag scrubbing on garment
@@ -604,11 +608,13 @@ export class ProductViewer {
     cancelAnimationFrame(this.tweenRaf);
     cancelAnimationFrame(this.inertiaRaf);
 
-    // Reset playhead to Front and mode to front
-    this.currentMode = 'front';
+    // Restore view from sessionStorage if set, default to front
+    const savedView = sessionStorage.getItem('sis_viewer_view');
+    const initialMode = (savedView === 'back') ? 'back' : 'front';
+    this.currentMode = initialMode;
     this.currentMediaIndex = 0;
-    this.p = 1.0;
-    this.targetP = 1.0;
+    this.p = (initialMode === 'back') ? 90.0 : 1.0;
+    this.targetP = this.p;
     this.isTurning = false;
 
     // Prefetch remaining frames & gallery for this product
@@ -1127,6 +1133,38 @@ export class ProductViewer {
     if (this.subtitleEl) {
       this.subtitleEl.textContent = product.subtitle;
     }
+    if (this.shopLink) {
+      const handle = product.handle || product.slug;
+      this.shopLink.href = `/products/${handle}/`;
+      this.shopLink.setAttribute('aria-label', `View details for ${product.name}`);
+    }
+    this.injectSpeculationRules(product.handle || product.slug);
     this.renderCurrentMedia();
+  }
+
+  injectSpeculationRules(handle) {
+    if (!handle) return;
+    const url = `/products/${handle}/`;
+    try {
+      let script = document.getElementById('sis-speculation-rules');
+      if (!script) {
+        script = document.createElement('script');
+        script.id = 'sis-speculation-rules';
+        script.type = 'speculationrules';
+        document.head.appendChild(script);
+      }
+      script.textContent = JSON.stringify({
+        prerender: [{ source: 'list', urls: [url] }]
+      });
+
+      let prefetch = document.getElementById('sis-prefetch-pdp');
+      if (!prefetch) {
+        prefetch = document.createElement('link');
+        prefetch.id = 'sis-prefetch-pdp';
+        prefetch.rel = 'prefetch';
+        document.head.appendChild(prefetch);
+      }
+      prefetch.href = url;
+    } catch (_) {}
   }
 }

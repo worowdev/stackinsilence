@@ -99,6 +99,93 @@ StackinSilence/
 
 ---
 
+## ✦ Phase 3 — Static Product Detail Pages (PDP) & Architecture
+
+Phase 3 introduces static, high-fashion product detail pages for each garment in the collection at `/products/<handle>/` generated from a single build pipeline (`scripts/build_product_pages.py`).
+
+### 1. Product Handles & Canonical URLs
+- **All We Need — Vintage Oversized Tee**: `/products/all-we-need-vintage-oversized-tee/`
+- **Stack In Silence Arch Longsleeve**: `/products/stack-in-silence-arch-longsleeve/`
+- **Money Rose Resort Shirt**: `/products/money-rose-resort-shirt/`
+
+### 2. Viewer → PDP Transition & State Persistence
+- **Cross-Document View Transitions**: Uses native `@view-transition { navigation: auto; }` with `view-transition-name: garment-stage` on `#viewer-canvas-wrap` and `.pdp-stage-viewport`. The garment morphs seamlessly from modal to PDP stage at $600\text{ms}$ with `cubic-bezier(0.22, 1, 0.36, 1)`.
+- **Speculation Rules API**: Injects `<script type="speculationrules">` when the viewer opens to prerender target PDPs before click for near 0ms navigation.
+- **View Persistence**: Active turntable view mode (`front` or `back`) is synchronized between the viewer and PDP via `sessionStorage` (`sis_viewer_view`). Browser Back returns to `/#<slug>` with the viewer reopened on the exact angle. The breadcrumb `"← The rail"` returns home with the viewer closed.
+
+---
+
+## ✦ Open Items, Placeholders & Content Management
+
+All product copy and configurations are defined in `content/products/<handle>.json` as the single source of truth. Open items are flagged with `"placeholder": true` in the JSON:
+
+### Placeholders Summary Table
+| Item | Field in JSON | Placeholder Value | Status |
+| :--- | :--- | :--- | :--- |
+| **Tee Price** | `price.amount` | `$48.00 USD` | Flagged `placeholder: true` |
+| **Longsleeve Price**| `price.amount` | `$52.00 USD` | Flagged `placeholder: true` |
+| **Shirt Price** | `price.amount` | `$64.00 USD` | Flagged `placeholder: true` |
+| **Available Sizes** | `sizes` | `['S', 'M', 'L', 'XL', '2XL']` | Flagged `placeholder: true` |
+| **Size Chart** | `sizeChart` | Standard chest/length measurements | Flagged `placeholder: true` |
+| **Shipping & Returns**| `shippingAndReturns`| Standard 3-5 day delivery & 14-day return | Flagged `placeholder: true` |
+| **Print Durability** | `specs.print` | Soft-hand screenprint & direct-to-garment | Flagged `placeholder: true` |
+
+### How to Edit Product Data
+To update pricing, sizes, description, or specs, edit the corresponding JSON file in `content/products/`:
+```bash
+# Rebuild product pages after editing content JSONs:
+py scripts/build_product_pages.py
+```
+
+### Generated Close-Up Crops vs. Dedicated Photos
+Dedicated high-resolution close-up crops were generated at $\ge 900\text{px}$ from high-res cutouts:
+- **Tee**:
+  - `details/chest-wordmark.webp` (Caption: "Chest Wordmark")
+  - `details/back-lettering.webp` (Caption: "Back Lettering")
+  - `details/cash-roll.webp` (Caption: "Cash Roll")
+- **Longsleeve**:
+  - `details/chest-wordmark.webp` (Caption: "Chest Wordmark")
+  - `details/sleeve-script.webp` (Caption: "Sleeve Script")
+  - `details/sunfade.webp` (Caption: "Sunfade Wash")
+- **Shirt**:
+  - `details/placket-script.webp` (Caption: "Placket Script")
+  - `details/rose.webp` (Caption: "The Rose")
+  - `details/pocket-wordmark.webp` (Caption: "Pocket Wordmark")
+  - `details/collar.webp` (Caption: "Obsidian Collar")
+
+*To replace any generated crop with a real photo*, simply drop a $900\text{px}+$ WebP or PNG into `/public/assets/products/<handle>/details/<name>.webp` and rerun `py scripts/build_product_pages.py`.
+
+---
+
+## ✦ Swapping Cart Adapter for Shopify / Headless Commerce
+
+The cart architecture in `src/cart.js` uses an isolated `CartAdapter` interface:
+```javascript
+export class CartAdapter {
+  addItem({ handle, size, qty }) { ... }
+  getCart() { ... }
+  updateQty(itemId, qty) { ... }
+  remove(itemId) { ... }
+  clear() { ... }
+  checkout() { ... }
+}
+```
+Currently, `CartAdapter` persists items in `localStorage` and synchronizes in real time across browser tabs via the `storage` event.
+
+To connect **Shopify Storefront API** or **Hydrogen**:
+1. Replace `CartAdapter.addItem` to call `POST /cart/add.js` or the Shopify Storefront GraphQL `cartLinesAdd` mutation.
+2. Replace `CartAdapter.checkout` to redirect to `checkoutUrl` provided by the Shopify Cart object.
+3. The cart drawer UI, badge count, quantity controls, and flying thumbnail arc animation will continue to function identically with zero UI modifications.
+
+---
+
+## ✦ Strict Brand Standards Audit
+- **Forbidden Supplier Strings**: Zero hits across all production code, HTML, CSS, and JSON for `UT0275`, `UT0069`, `RT0076`, and `Tapstitch`.
+- **Longsleeve Weight Decision**: Specified strictly as **MIDWEIGHT (230 gsm)** organic cotton with subtitle `"Vintage Script Longsleeve"`.
+- **60fps Motion & Zero CLS**: Tab turns, accordions (`grid-template-rows: 0fr -> 1fr`), and lightbox transitions run on composite-only transforms.
+
+---
+
 ## ✦ Running Locally
 
 ```bash
@@ -109,6 +196,12 @@ npm install
 npm run dev
 # Visit http://localhost:5173/
 
+# Rebuild static product detail pages
+py scripts/build_product_pages.py
+
 # Production build
 npm run build
+
+# Run automated visual verification
+node scripts/test_pdp_e2e.cjs
 ```

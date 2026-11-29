@@ -5,3 +5,4 @@ scratch/
 .env
 .env.local
 __pycache__/
+assets/raw/

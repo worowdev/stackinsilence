@@ -1936,19 +1936,19 @@ html.intro-on.intro-handoff-dissolve .intro-skip-btn {
   pointer-events: auto;
 }
 
-html.intro-on .app-root:focus {
-  outline: none;
+html.intro-on .intro-overlay {
+  display: block;
 }
 
-.intro-overlay {
-  display: block;
+html.intro-on .app-root:focus {
+  outline: none;
 }
 
 html.intro-on.intro-handoff-aligned .app-root:focus {
   outline: none;
 }
 
-.intro-overlay {
+html.intro-on.intro-handoff-aligned .intro-overlay {
   z-index: 3;
   pointer-events: none;
   background: transparent;
@@ -1958,7 +1958,7 @@ html.intro-on.intro-handoff-dissolve .app-root:focus {
   outline: none;
 }
 
-.intro-overlay {
+html.intro-on.intro-handoff-dissolve .intro-overlay {
   z-index: 900;
   pointer-events: none;
   background: transparent;

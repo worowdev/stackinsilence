@@ -8,6 +8,28 @@ import { CartManager } from './cart.js';
 
 async function initStorefront() {
   try {
+    const hasIntro = document.documentElement.classList.contains('intro-on');
+    let railEngine = null;
+    let pendingWarmup = false;
+    let pendingAutoTurn = false;
+
+    if (hasIntro) {
+      import('./intro.js').then(({ IntroController }) => {
+        const intro = new IntroController({
+          onWarmupSequences: () => {
+            if (railEngine) railEngine.warmupSequences();
+            else pendingWarmup = true;
+          },
+          onHandoffComplete: () => {
+            if (railEngine) railEngine.triggerIntroAnimation();
+            else pendingAutoTurn = true;
+          },
+        });
+        window.introController = intro;
+        intro.init();
+      });
+    }
+
     // 1. Load product data
     const response = await fetch('/products.json');
     const data = await response.json();
@@ -16,9 +38,13 @@ async function initStorefront() {
     // 2. Initialize commerce & cart
     const cartManager = new CartManager(products);
 
-    // 3. Initialize rail sequence engine
-    const railEngine = new RailEngine(products);
+    // 3. Initialize rail sequence engine (defer heavy seq & initial turn while intro plays)
+    railEngine = new RailEngine(products, {
+      autoIntro: !hasIntro || pendingAutoTurn,
+      deferWarmup: hasIntro && !pendingWarmup,
+    });
     window.railEngine = railEngine;
+    if (pendingWarmup) railEngine.warmupSequences();
 
     // 4. Initialize product viewer modal
     const viewer = new ProductViewer(products, railEngine, cartManager);
@@ -89,6 +115,13 @@ function initMenuDrawer(viewer) {
     const sgModal = document.getElementById('size-guide-modal');
     sgModal?.classList.add('open');
     sgModal?.setAttribute('aria-hidden', 'false');
+  });
+
+  document.getElementById('menu-link-replay-intro')?.addEventListener('click', () => {
+    try {
+      sessionStorage.removeItem('sis_intro_skip');
+    } catch (_) {}
+    window.location.assign('/?intro=1');
   });
 }
 

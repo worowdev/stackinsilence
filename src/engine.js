@@ -7,7 +7,7 @@ function easeInOutCubic(t) {
 }
 
 export class GarmentSequence {
-  constructor(product, canvas, shadowEl) {
+  constructor(product, canvas, shadowEl, options = {}) {
     this.product = product;
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: true });
@@ -18,6 +18,7 @@ export class GarmentSequence {
     this.framesLoadedCount = 0;
     this.currentFrame = 0;
     this.targetFrame = 0;
+    this.warmedUp = false;
     
     // Animation state
     this.isAnimating = false;
@@ -30,14 +31,23 @@ export class GarmentSequence {
     this.hoverTimeout = null;
     this.isHovered = false;
     
-    // Load initial frames
-    this.preloadPasses();
+    // Load initial frame (and defer heavy sequence passes while intro is buffering if requested)
+    this.preloadInitial(Boolean(options.deferWarmup));
   }
 
-  async preloadPasses() {
+  async preloadInitial(deferWarmup) {
     // 1. Immediately load frame 1 (index 0)
     await this.loadFrame(0);
     this.renderFrame(0);
+
+    if (!deferWarmup) {
+      this.startWarmup();
+    }
+  }
+
+  async startWarmup() {
+    if (this.warmedUp) return;
+    this.warmedUp = true;
 
     // 2. Pass 1: Load every 3rd frame (50 frames total)
     const pass1Indices = [];
@@ -67,7 +77,11 @@ export class GarmentSequence {
       });
     };
 
-    setTimeout(() => loadChunk(0), 100);
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => loadChunk(0));
+    } else {
+      setTimeout(() => loadChunk(0), 100);
+    }
   }
 
   loadFrame(index) {
@@ -162,8 +176,9 @@ export class GarmentSequence {
 }
 
 export class RailEngine {
-  constructor(products) {
+  constructor(products, options = {}) {
     this.products = products;
+    this.options = options;
     this.sequences = [];
     this.isRunning = false;
     this.rafId = null;
@@ -171,13 +186,14 @@ export class RailEngine {
   }
 
   init() {
+    const deferWarmup = Boolean(this.options.deferWarmup);
     this.products.forEach((product, idx) => {
       const canvas = document.getElementById(`canvas-${idx}`);
       const shadow = document.getElementById(`shadow-${idx}`);
       const station = document.getElementById(`garment-station-${idx}`);
 
       if (canvas && station) {
-        const seq = new GarmentSequence(product, canvas, shadow);
+        const seq = new GarmentSequence(product, canvas, shadow, { deferWarmup });
         this.sequences.push(seq);
 
         station.addEventListener('pointerenter', () => seq.onPointerEnter());
@@ -186,7 +202,13 @@ export class RailEngine {
     });
 
     this.startLoop();
-    this.triggerIntroAnimation();
+    if (this.options.autoIntro !== false) {
+      this.triggerIntroAnimation();
+    }
+  }
+
+  warmupSequences() {
+    this.sequences.forEach((seq) => seq.startWarmup());
   }
 
   triggerIntroAnimation() {

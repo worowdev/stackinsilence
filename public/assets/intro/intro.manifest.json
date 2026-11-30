@@ -1,0 +1,186 @@
+{
+  "duration": 7.9333,
+  "fps": 30,
+  "frames": 238,
+  "width": 1280,
+  "height": 720,
+  "objectFit": "cover",
+  "objectPosition": [
+    0.5,
+    0.4
+  ],
+  "finalFrame": {
+    "wordmark": {
+      "bboxPx": [
+        496,
+        16,
+        328,
+        198
+      ],
+      "bbox": [
+        0.3875,
+        0.02222,
+        0.25625,
+        0.275
+      ]
+    },
+    "rail": {
+      "bboxPx": [
+        0,
+        260,
+        1280,
+        14
+      ],
+      "bbox": [
+        0.0,
+        0.36111,
+        1.0,
+        0.01944
+      ],
+      "centerY": 0.37014
+    },
+    "garments": [
+      {
+        "index": 0,
+        "slug": "arch-longsleeve",
+        "bboxPx": [
+          327,
+          267,
+          208,
+          274
+        ],
+        "bbox": [
+          0.25547,
+          0.37083,
+          0.1625,
+          0.38056
+        ],
+        "liveSpriteContentBox": [
+          0.14167,
+          0.0225,
+          0.75278,
+          0.9075
+        ]
+      },
+      {
+        "index": 1,
+        "slug": "all-we-need-tee",
+        "bboxPx": [
+          545,
+          267,
+          222,
+          253
+        ],
+        "bbox": [
+          0.42578,
+          0.37083,
+          0.17344,
+          0.35139
+        ],
+        "liveSpriteContentBox": [
+          0.11944,
+          0.0225,
+          0.8,
+          0.8325
+        ]
+      },
+      {
+        "index": 2,
+        "slug": "money-rose-shirt",
+        "bboxPx": [
+          800,
+          267,
+          206,
+          251
+        ],
+        "bbox": [
+          0.625,
+          0.37083,
+          0.16094,
+          0.34861
+        ],
+        "liveSpriteContentBox": [
+          0.11389,
+          0.02125,
+          0.80139,
+          0.8275
+        ]
+      }
+    ],
+    "shadows": [
+      {
+        "index": 0,
+        "slug": "arch-longsleeve",
+        "bboxPx": [
+          310,
+          572,
+          225,
+          39
+        ],
+        "bbox": [
+          0.24219,
+          0.79444,
+          0.17578,
+          0.05417
+        ]
+      },
+      {
+        "index": 1,
+        "slug": "all-we-need-tee",
+        "bboxPx": [
+          545,
+          571,
+          235,
+          41
+        ],
+        "bbox": [
+          0.42578,
+          0.79306,
+          0.18359,
+          0.05694
+        ]
+      },
+      {
+        "index": 2,
+        "slug": "money-rose-shirt",
+        "bboxPx": [
+          785,
+          572,
+          231,
+          40
+        ],
+        "bbox": [
+          0.61328,
+          0.79444,
+          0.18047,
+          0.05556
+        ]
+      }
+    ]
+  },
+  "audio": {
+    "source": "assets/raw/intro-original.mp4",
+    "mp4": {
+      "integratedLufs": -16.5,
+      "truePeakDbtp": -1.8
+    },
+    "webm": {
+      "integratedLufs": -16.5,
+      "truePeakDbtp": -1.7
+    }
+  },
+  "files": {
+    "mp4": {
+      "url": "/assets/intro/intro.mp4",
+      "bytes": 4325701
+    },
+    "webm": {
+      "url": "/assets/intro/intro.webm",
+      "bytes": 2124330
+    },
+    "poster": {
+      "url": "/assets/intro/intro-poster.webp",
+      "bytes": 90392
+    }
+  }
+}

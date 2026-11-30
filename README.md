@@ -205,3 +205,39 @@ npm run build
 # Run automated visual verification
 node scripts/test_pdp_e2e.cjs
 ```
+
+---
+
+## ✦ Cinematic Brand Intro (`tools/build_intro.py` & `src/intro.js`)
+
+The home page plays a 30fps time-based brand intro on first visit (`public/assets/intro/`) that hands off seamlessly into the live interactive rail.
+
+### Generated Outputs (`public/assets/intro/`)
+- `intro.mp4`: H.264 High (`yuv420p`, CRF 17, `slower`, `+faststart`, 1280×720, 30fps, AAC 128kbps).
+- `intro.webm`: VP9 2-pass (`yuv420p`, CRF 26, Opus 112kbps).
+- `intro-poster.webp`: Frame 1 WebP poster preloaded with `fetchpriority="high"`.
+- `intro.manifest.json`: Video duration (`7.9333s`), `object-fit: cover` / `object-position: 50% 40%` metadata, and normalized `(0–1)` final-frame + live-sprite bounding boxes.
+
+### Re-Encoding & Swapping the Audio
+Source masters live in `assets/raw/` (gitignored):
+- `assets/raw/brand_intro_frames_30fps_smooth_1.zip` (238 PNG frames, 1280×720 @ 30fps)
+- `assets/raw/intro-original.mp4` (48kHz stereo soundtrack master)
+
+```bash
+# Full re-encode (requires imageio-ffmpeg or system ffmpeg)
+py tools/build_intro.py
+
+# Adjust quality / CRF
+py tools/build_intro.py --crf-mp4 16 --crf-webm 24
+
+# Swap soundtrack without re-encoding video (verifies duration within 0.1s,
+# applies two-pass loudnorm to ~-17 LUFS / <= -1.5 dBTP + 150ms/300ms fades)
+py tools/build_intro.py --audio-src assets/raw/new-audio.mp4 --audio-only
+```
+
+### Intro Settings & Overrides
+- **URL Params**: `?intro=1` forces playback; `?intro=0` disables it.
+- **Automatic Skips**: Skipped on `#<slug>` deep links, product detail pages, `prefers-reduced-motion: reduce`, and return visits within 24 hours (`localStorage.sis_intro_seen_at`).
+- **Sound & Triggers**: `Enter` click/tap or `Enter`/`Space`/`ArrowDown` starts unmuted (unless `localStorage.sis_intro_muted === '1'`); downward wheel/swipe or 3s idle auto-start begins muted with a top-right speaker toggle.
+- **Replay**: Available anytime via `Menu → 04 Replay Intro`.
+- **Handoff Modes**: Desktop/landscape runs **Aligned Mode** (`0–350ms` crossfade + lights-up veil, `250–1100ms` expo-out transform glide from video rects to stage rects, `700–1300ms` UI stagger, followed by the 3-garment 360° intro turn); portrait mobile and `Skip` / `Esc` run **Dissolve Mode** (`450ms`).

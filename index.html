@@ -8,9 +8,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/intro/intro-poster.webp" fetchpriority="high">
   <link rel="stylesheet" href="/src/style.css">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var force = q.get('intro');
+        if (force === '0') return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (force !== '1') {
+          if (window.location.hash && window.location.hash.length > 1) return;
+          if (sessionStorage.getItem('sis_intro_skip') === '1') return;
+          var seenAt = Number(localStorage.getItem('sis_intro_seen_at') || 0);
+          if (seenAt && (Date.now() - seenAt) < 86400000) return;
+        }
+        document.documentElement.classList.add('intro-on');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <!-- App Container -->
@@ -56,8 +74,9 @@
             src="/assets/clean_plate.webp" 
             alt="Stack In Silence Studio Rail"
             loading="eager"
-            fetchpriority="high"
           >
+          <!-- Brightness ease veil for lights-up intro handoff -->
+          <div id="intro-light-veil" class="intro-light-veil" aria-hidden="true"></div>
           <!-- Extended steel rail for widescreen displays -->
           <div class="rail-extension-line" aria-hidden="true"></div>
         </div>
@@ -376,6 +395,11 @@
               <span class="menu-txt">Size & Fit Guide</span>
               <span class="menu-arr">↗</span>
             </button>
+            <button class="menu-link-item" id="menu-link-replay-intro">
+              <span class="menu-num">04</span>
+              <span class="menu-txt">Replay Intro</span>
+              <span class="menu-arr">↺</span>
+            </button>
           </nav>
 
           <div class="menu-contact-info">
@@ -459,6 +483,55 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- Brand Intro Overlay (Visible only when html.intro-on is set before first paint) -->
+  <div id="intro-overlay" class="intro-overlay" role="region" aria-label="Brand Introduction">
+    <img
+      id="intro-poster"
+      class="intro-media intro-poster"
+      src="/assets/intro/intro-poster.webp"
+      alt="Stack In Silence Courtyard"
+      width="1280"
+      height="720"
+      fetchpriority="high"
+      decoding="sync"
+    >
+    <video
+      id="intro-video"
+      class="intro-media intro-video"
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      poster="/assets/intro/intro-poster.webp"
+    >
+      <source src="/assets/intro/intro.webm" type="video/webm">
+      <source src="/assets/intro/intro.mp4" type="video/mp4">
+    </video>
+    <div class="intro-grain" aria-hidden="true"></div>
+
+    <button
+      id="intro-mute-btn"
+      class="intro-mute-btn"
+      type="button"
+      aria-label="Unmute soundtrack"
+      aria-pressed="false"
+    >
+      <svg class="intro-icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path class="wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path class="wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        <line class="mute-slash" x1="22" y1="2" x2="2" y2="22"></line>
+      </svg>
+    </button>
+
+    <div id="intro-enter-wrap" class="intro-enter-wrap">
+      <button id="intro-enter-btn" class="intro-enter-btn" type="button">Enter</button>
+      <p class="intro-cue-line">Scroll or press Enter</p>
+      <p class="intro-sound-cue">Best with sound</p>
+    </div>
+
+    <button id="intro-skip-btn" class="intro-skip-btn" type="button" aria-label="Skip intro">Skip</button>
   </div>
 
   <script type="module" src="/src/main.js"></script>

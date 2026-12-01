@@ -1,8 +1,6 @@
 import json, os, glob
 
 CONTENT_DIR = 'content/products'
-PUBLIC_DIR = 'public/products'
-DIST_DIR = 'dist/products'
 
 def load_products():
     products = {}
@@ -452,15 +450,7 @@ def main():
     for handle, prod in products.items():
         html = generate_product_html(prod, products)
 
-        # 1. Output to public/products/<handle>/index.html
-        pub_out_dir = os.path.join(PUBLIC_DIR, handle)
-        os.makedirs(pub_out_dir, exist_ok=True)
-        pub_out_file = os.path.join(pub_out_dir, 'index.html')
-        with open(pub_out_file, 'w', encoding='utf-8') as f:
-            f.write(html)
-        print(f"Generated {pub_out_file}")
-
-        # 2. Output to products/<handle>/index.html in root (for direct dev routing)
+        # Output to products/<handle>/index.html in root (Vite multi-page entry & dev route)
         root_out_dir = os.path.join('products', handle)
         os.makedirs(root_out_dir, exist_ok=True)
         root_out_file = os.path.join(root_out_dir, 'index.html')
